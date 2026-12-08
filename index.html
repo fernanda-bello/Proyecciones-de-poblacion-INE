@@ -12,13 +12,16 @@
   <!-- Nuestro propio estilo -->
   <style>
     body { font-family: Arial, sans-serif; margin: 20px; }
-    #mapa { height: 600px; max-width: 500px; background: #f5f5f5; }
+    #mapa { height: 600px; max-width: 500px; background: #ffffff; border: 1px solid #ddd; }
+    .leyenda { background: white; padding: 8px 10px; line-height: 20px; border-radius: 4px; }
+    .leyenda i { width: 16px; height: 16px; float: left; margin-right: 6px; opacity: 0.9; }
   </style>
 </head>
 
 <body>
   <h1>Proyecciones de población de Chile por región</h1>
   <p>Datos: INE, Estimaciones y Proyecciones de Población base 2024. Elaborado por Fernanda Bello.</p>
+  <h2 id="titulo-anio"></h2>
 
   <!-- Espacio donde se va a dibujar el mapa -->
   <div id="mapa"></div>
@@ -29,35 +32,117 @@
 
   <!-- Nuestro código -->
   <script>
-    // 1. Crear el mapa dentro del div "mapa", centrado en Chile
+    // ---------------------------------------------------------------------
+    // 0. CONFIGURACIÓN
+    // ---------------------------------------------------------------------
+    const anio = 2026;   // año que se muestra (en el paso 3 lo elegirá la persona)
+
+    // Cortes de población y colores (de claro a oscuro).
+    // Los cortes son fijos para que los colores se puedan comparar entre años.
+    const cortes  = [250000, 500000, 1000000, 1500000, 3000000];
+    const colores = ["#c6dbef", "#9ecae1", "#6baed6", "#4292c6", "#2171b5", "#08306b"];
+
+    // Devuelve el color que corresponde a una población
+    function colorSegunPoblacion(poblacion) {
+      for (let i = 0; i < cortes.length; i++) {
+        if (poblacion < cortes[i]) return colores[i];
+      }
+      return colores[colores.length - 1];   // la más poblada (sobre 3 millones)
+    }
+
+    // Formato chileno de números: 8053825 -> "8.053.825"
+    const formato = numero => numero.toLocaleString("es-CL");
+
+    // ---------------------------------------------------------------------
+    // 1. CREAR EL MAPA
+    // ---------------------------------------------------------------------
     const mapa = L.map("mapa").setView([-37, -71], 4);
+    mapa.attributionControl.addAttribution("Mapa: chilemapas / SUBDERE | Datos: INE");
 
- // 2. Citar la fuente del mapa (ya no usamos el fondo de OpenStreetMap)
-    mapa.attributionControl.addAttribution("Mapa: chilemapas / SUBDERE");
+    document.getElementById("titulo-anio").textContent = "Población estimada al 30 de junio de " + anio;
 
-    // 3. Leer el archivo de regiones y dibujarlo sobre el mapa
-    const estiloNormal    = { color: "#ffffff", weight: 1, fillColor: "#3b82f6", fillOpacity: 0.7 };
-    const estiloResaltado = { color: "#1e293b", weight: 2.5, fillOpacity: 0.9 };
+    // ---------------------------------------------------------------------
+    // 2. LEER LOS DATOS (CSV) Y DEJARLOS EN UNA TABLA DE BÚSQUEDA
+    // ---------------------------------------------------------------------
+    // Convierte el texto del CSV en un "diccionario":
+    //   poblacion["13"][2026] -> 8053825
+    //   nombres["13"]         -> "Región Metropolitana de Santiago"
+    function leerCSV(texto) {
+      const poblacion = {};
+      const nombres = {};
+      const lineas = texto.trim().split("\n").slice(1);   // slice(1): saltar el encabezado
 
-    fetch("datos/regiones.geojson")
-      .then(respuesta => respuesta.json())
-      .then(regiones => {
-        L.geoJSON(regiones, {
-          style: estiloNormal,
-          onEachFeature: (region, capa) => {
-            capa.bindTooltip("Región " + region.properties.codigo_region, { sticky: true });
-
-            // Al pasar el cursor: resaltar la región
-            capa.on("mouseover", () => {
-              capa.setStyle(estiloResaltado);
-              capa.bringToFront();
-            });
-
-            // Al sacar el cursor: volver al estilo normal
-            capa.on("mouseout", () => capa.setStyle(estiloNormal));
-          }
-        }).addTo(mapa);
+      lineas.forEach(linea => {
+        const [codigo, territorio, anioFila, valor] = linea.replace(/"/g, "").split(",");
+        if (!poblacion[codigo]) poblacion[codigo] = {};
+        poblacion[codigo][Number(anioFila)] = Number(valor);
+        nombres[codigo] = territorio;
       });
+
+      return { poblacion, nombres };
+    }
+
+    // ---------------------------------------------------------------------
+    // 3. CARGAR LOS DOS ARCHIVOS Y DIBUJAR
+    // ---------------------------------------------------------------------
+    // Promise.all espera a que lleguen AMBOS archivos antes de seguir
+    Promise.all([
+      fetch("datos/regiones.geojson").then(r => r.json()),
+      fetch("datos/poblacion_regional.csv").then(r => r.text())
+    ]).then(([regiones, textoCSV]) => {
+
+      const { poblacion, nombres } = leerCSV(textoCSV);
+
+      // Estilo de cada región según su población en el año elegido
+      function estiloRegion(region) {
+        const codigo = region.properties.codigo_region;
+        return {
+          color: "#ffffff", weight: 1, fillOpacity: 0.9,
+          fillColor: colorSegunPoblacion(poblacion[codigo][anio])
+        };
+      }
+
+      const capaRegiones = L.geoJSON(regiones, {
+        style: estiloRegion,
+        onEachFeature: (region, capa) => {
+          const codigo = region.properties.codigo_region;
+
+          capa.bindTooltip(
+            "<b>" + nombres[codigo] + "</b><br>" +
+            formato(poblacion[codigo][anio]) + " personas",
+            { sticky: true }
+          );
+
+          capa.on("mouseover", () => {
+            capa.setStyle({ color: "#1e293b", weight: 2.5 });
+            capa.bringToFront();
+          });
+          capa.on("mouseout", () => capaRegiones.resetStyle(capa));
+        }
+      }).addTo(mapa);
+    });
+
+    // ---------------------------------------------------------------------
+    // 4. LEYENDA
+    // ---------------------------------------------------------------------
+    const leyenda = L.control({ position: "bottomright" });
+
+    leyenda.onAdd = function () {
+      const div = L.DomUtil.create("div", "leyenda");
+      const etiquetas = [
+        "Menos de 250 mil",
+        "250 mil a 500 mil",
+        "500 mil a 1 millón",
+        "1 a 1,5 millones",
+        "1,5 a 3 millones",
+        "3 millones o más"
+      ];
+      div.innerHTML = "<b>Habitantes</b><br>" +
+        etiquetas.map((texto, i) => '<i style="background:' + colores[i] + '"></i>' + texto).join("<br>");
+      return div;
+    };
+
+    leyenda.addTo(mapa);
   </script>
 </body>
 </html>
