@@ -1,0 +1,785 @@
+"CODIGO_REGION","TERRITORIO","anio","poblacion"
+"01","Región de Tarapacá",2002,247906
+"01","Región de Tarapacá",2003,253315
+"01","Región de Tarapacá",2004,258693
+"01","Región de Tarapacá",2005,264079
+"01","Región de Tarapacá",2006,269511
+"01","Región de Tarapacá",2007,274932
+"01","Región de Tarapacá",2008,280444
+"01","Región de Tarapacá",2009,286256
+"01","Región de Tarapacá",2010,292217
+"01","Región de Tarapacá",2011,298193
+"01","Región de Tarapacá",2012,304329
+"01","Región de Tarapacá",2013,310689
+"01","Región de Tarapacá",2014,317434
+"01","Región de Tarapacá",2015,324823
+"01","Región de Tarapacá",2016,333915
+"01","Región de Tarapacá",2017,344323
+"01","Región de Tarapacá",2018,354887
+"01","Región de Tarapacá",2019,364390
+"01","Región de Tarapacá",2020,370018
+"01","Región de Tarapacá",2021,374849
+"01","Región de Tarapacá",2022,381998
+"01","Región de Tarapacá",2023,388486
+"01","Región de Tarapacá",2024,393922
+"01","Región de Tarapacá",2025,399219
+"01","Región de Tarapacá",2026,403934
+"01","Región de Tarapacá",2027,408091
+"01","Región de Tarapacá",2028,411849
+"01","Región de Tarapacá",2029,415201
+"01","Región de Tarapacá",2030,418149
+"01","Región de Tarapacá",2031,420667
+"01","Región de Tarapacá",2032,422731
+"01","Región de Tarapacá",2033,424312
+"01","Región de Tarapacá",2034,425418
+"01","Región de Tarapacá",2035,426037
+"01","Región de Tarapacá",2036,426242
+"01","Región de Tarapacá",2037,426052
+"01","Región de Tarapacá",2038,425526
+"01","Región de Tarapacá",2039,424759
+"01","Región de Tarapacá",2040,423832
+"01","Región de Tarapacá",2041,422819
+"01","Región de Tarapacá",2042,421746
+"01","Región de Tarapacá",2043,420625
+"01","Región de Tarapacá",2044,419451
+"01","Región de Tarapacá",2045,418246
+"01","Región de Tarapacá",2046,417004
+"01","Región de Tarapacá",2047,415718
+"01","Región de Tarapacá",2048,414404
+"01","Región de Tarapacá",2049,413062
+"01","Región de Tarapacá",2050,411665
+"02","Región de Antofagasta",2002,503764
+"02","Región de Antofagasta",2003,510916
+"02","Región de Antofagasta",2004,517779
+"02","Región de Antofagasta",2005,524373
+"02","Región de Antofagasta",2006,530985
+"02","Región de Antofagasta",2007,537712
+"02","Región de Antofagasta",2008,544476
+"02","Región de Antofagasta",2009,551523
+"02","Región de Antofagasta",2010,558751
+"02","Región de Antofagasta",2011,565952
+"02","Región de Antofagasta",2012,573421
+"02","Región de Antofagasta",2013,581428
+"02","Región de Antofagasta",2014,590191
+"02","Región de Antofagasta",2015,600254
+"02","Región de Antofagasta",2016,613299
+"02","Región de Antofagasta",2017,628048
+"02","Región de Antofagasta",2018,642479
+"02","Región de Antofagasta",2019,654907
+"02","Región de Antofagasta",2020,660747
+"02","Región de Antofagasta",2021,664771
+"02","Región de Antofagasta",2022,671722
+"02","Región de Antofagasta",2023,677228
+"02","Región de Antofagasta",2024,680967
+"02","Región de Antofagasta",2025,684278
+"02","Región de Antofagasta",2026,686832
+"02","Región de Antofagasta",2027,688788
+"02","Región de Antofagasta",2028,690250
+"02","Región de Antofagasta",2029,691194
+"02","Región de Antofagasta",2030,691607
+"02","Región de Antofagasta",2031,691496
+"02","Región de Antofagasta",2032,690800
+"02","Región de Antofagasta",2033,689466
+"02","Región de Antofagasta",2034,687516
+"02","Región de Antofagasta",2035,684963
+"02","Región de Antofagasta",2036,681854
+"02","Región de Antofagasta",2037,678256
+"02","Región de Antofagasta",2038,674236
+"02","Región de Antofagasta",2039,669920
+"02","Región de Antofagasta",2040,665456
+"02","Región de Antofagasta",2041,660911
+"02","Región de Antofagasta",2042,656342
+"02","Región de Antofagasta",2043,651762
+"02","Región de Antofagasta",2044,647176
+"02","Región de Antofagasta",2045,642590
+"02","Región de Antofagasta",2046,638006
+"02","Región de Antofagasta",2047,633431
+"02","Región de Antofagasta",2048,628863
+"02","Región de Antofagasta",2049,624290
+"02","Región de Antofagasta",2050,619717
+"03","Región de Atacama",2002,264205
+"03","Región de Atacama",2003,266807
+"03","Región de Atacama",2004,269328
+"03","Región de Atacama",2005,271764
+"03","Región de Atacama",2006,274382
+"03","Región de Atacama",2007,277088
+"03","Región de Atacama",2008,279798
+"03","Región de Atacama",2009,282714
+"03","Región de Atacama",2010,285682
+"03","Región de Atacama",2011,288542
+"03","Región de Atacama",2012,291264
+"03","Región de Atacama",2013,293891
+"03","Región de Atacama",2014,296581
+"03","Región de Atacama",2015,299150
+"03","Región de Atacama",2016,301776
+"03","Región de Atacama",2017,304842
+"03","Región de Atacama",2018,308030
+"03","Región de Atacama",2019,310680
+"03","Región de Atacama",2020,312095
+"03","Región de Atacama",2021,313451
+"03","Región de Atacama",2022,315839
+"03","Región de Atacama",2023,318245
+"03","Región de Atacama",2024,320219
+"03","Región de Atacama",2025,321842
+"03","Región de Atacama",2026,323127
+"03","Región de Atacama",2027,324240
+"03","Región de Atacama",2028,325238
+"03","Región de Atacama",2029,326092
+"03","Región de Atacama",2030,326795
+"03","Región de Atacama",2031,327325
+"03","Región de Atacama",2032,327687
+"03","Región de Atacama",2033,327838
+"03","Región de Atacama",2034,327798
+"03","Región de Atacama",2035,327569
+"03","Región de Atacama",2036,327152
+"03","Región de Atacama",2037,326572
+"03","Región de Atacama",2038,325863
+"03","Región de Atacama",2039,325050
+"03","Región de Atacama",2040,324143
+"03","Región de Atacama",2041,323190
+"03","Región de Atacama",2042,322184
+"03","Región de Atacama",2043,321122
+"03","Región de Atacama",2044,320025
+"03","Región de Atacama",2045,318878
+"03","Región de Atacama",2046,317694
+"03","Región de Atacama",2047,316444
+"03","Región de Atacama",2048,315157
+"03","Región de Atacama",2049,313827
+"03","Región de Atacama",2050,312432
+"04","Región de Coquimbo",2002,628891
+"04","Región de Coquimbo",2003,638106
+"04","Región de Coquimbo",2004,647215
+"04","Región de Coquimbo",2005,656434
+"04","Región de Coquimbo",2006,666050
+"04","Región de Coquimbo",2007,675901
+"04","Región de Coquimbo",2008,686360
+"04","Región de Coquimbo",2009,697569
+"04","Región de Coquimbo",2010,709285
+"04","Región de Coquimbo",2011,721356
+"04","Región de Coquimbo",2012,733637
+"04","Región de Coquimbo",2013,746206
+"04","Región de Coquimbo",2014,759204
+"04","Región de Coquimbo",2015,772487
+"04","Región de Coquimbo",2016,786082
+"04","Región de Coquimbo",2017,800152
+"04","Región de Coquimbo",2018,815060
+"04","Región de Coquimbo",2019,830315
+"04","Región de Coquimbo",2020,843469
+"04","Región de Coquimbo",2021,855451
+"04","Región de Coquimbo",2022,868470
+"04","Región de Coquimbo",2023,881204
+"04","Región de Coquimbo",2024,892980
+"04","Región de Coquimbo",2025,904043
+"04","Región de Coquimbo",2026,914367
+"04","Región de Coquimbo",2027,924089
+"04","Región de Coquimbo",2028,933342
+"04","Región de Coquimbo",2029,942089
+"04","Región de Coquimbo",2030,950366
+"04","Región de Coquimbo",2031,958134
+"04","Región de Coquimbo",2032,965333
+"04","Región de Coquimbo",2033,971927
+"04","Región de Coquimbo",2034,977938
+"04","Región de Coquimbo",2035,983368
+"04","Región de Coquimbo",2036,988214
+"04","Región de Coquimbo",2037,992548
+"04","Región de Coquimbo",2038,996410
+"04","Región de Coquimbo",2039,999799
+"04","Región de Coquimbo",2040,1002821
+"04","Región de Coquimbo",2041,1005485
+"04","Región de Coquimbo",2042,1007821
+"04","Región de Coquimbo",2043,1009834
+"04","Región de Coquimbo",2044,1011501
+"04","Región de Coquimbo",2045,1012849
+"04","Región de Coquimbo",2046,1013855
+"04","Región de Coquimbo",2047,1014530
+"04","Región de Coquimbo",2048,1014867
+"04","Región de Coquimbo",2049,1014844
+"04","Región de Coquimbo",2050,1014492
+"05","Región de Valparaíso",2002,1603207
+"05","Región de Valparaíso",2003,1622125
+"05","Región de Valparaíso",2004,1640178
+"05","Región de Valparaíso",2005,1658170
+"05","Región de Valparaíso",2006,1676133
+"05","Región de Valparaíso",2007,1693955
+"05","Región de Valparaíso",2008,1712366
+"05","Región de Valparaíso",2009,1731575
+"05","Región de Valparaíso",2010,1751051
+"05","Región de Valparaíso",2011,1770601
+"05","Región de Valparaíso",2012,1790428
+"05","Región de Valparaíso",2013,1810314
+"05","Región de Valparaíso",2014,1830829
+"05","Región de Valparaíso",2015,1852308
+"05","Región de Valparaíso",2016,1875316
+"05","Región de Valparaíso",2017,1900591
+"05","Región de Valparaíso",2018,1928652
+"05","Región de Valparaíso",2019,1957271
+"05","Región de Valparaíso",2020,1980130
+"05","Región de Valparaíso",2021,1999919
+"05","Región de Valparaíso",2022,2021806
+"05","Región de Valparaíso",2023,2043135
+"05","Región de Valparaíso",2024,2062382
+"05","Región de Valparaíso",2025,2079731
+"05","Región de Valparaíso",2026,2095395
+"05","Región de Valparaíso",2027,2109815
+"05","Región de Valparaíso",2028,2123130
+"05","Región de Valparaíso",2029,2135399
+"05","Región de Valparaíso",2030,2146641
+"05","Región de Valparaíso",2031,2156768
+"05","Región de Valparaíso",2032,2165652
+"05","Región de Valparaíso",2033,2173256
+"05","Región de Valparaíso",2034,2179559
+"05","Región de Valparaíso",2035,2184600
+"05","Región de Valparaíso",2036,2188413
+"05","Región de Valparaíso",2037,2191111
+"05","Región de Valparaíso",2038,2192790
+"05","Región de Valparaíso",2039,2193539
+"05","Región de Valparaíso",2040,2193467
+"05","Región de Valparaíso",2041,2192698
+"05","Región de Valparaíso",2042,2191281
+"05","Región de Valparaíso",2043,2189233
+"05","Región de Valparaíso",2044,2186570
+"05","Región de Valparaíso",2045,2183295
+"05","Región de Valparaíso",2046,2179409
+"05","Región de Valparaíso",2047,2174953
+"05","Región de Valparaíso",2048,2169901
+"05","Región de Valparaíso",2049,2164275
+"05","Región de Valparaíso",2050,2158051
+"06","Región del Libertador General Bernardo O'Higgins",2002,809521
+"06","Región del Libertador General Bernardo O'Higgins",2003,818166
+"06","Región del Libertador General Bernardo O'Higgins",2004,826639
+"06","Región del Libertador General Bernardo O'Higgins",2005,835185
+"06","Región del Libertador General Bernardo O'Higgins",2006,843786
+"06","Región del Libertador General Bernardo O'Higgins",2007,852671
+"06","Región del Libertador General Bernardo O'Higgins",2008,862116
+"06","Región del Libertador General Bernardo O'Higgins",2009,872075
+"06","Región del Libertador General Bernardo O'Higgins",2010,882243
+"06","Región del Libertador General Bernardo O'Higgins",2011,892299
+"06","Región del Libertador General Bernardo O'Higgins",2012,902203
+"06","Región del Libertador General Bernardo O'Higgins",2013,912249
+"06","Región del Libertador General Bernardo O'Higgins",2014,922815
+"06","Región del Libertador General Bernardo O'Higgins",2015,933753
+"06","Región del Libertador General Bernardo O'Higgins",2016,945302
+"06","Región del Libertador General Bernardo O'Higgins",2017,958535
+"06","Región del Libertador General Bernardo O'Higgins",2018,973699
+"06","Región del Libertador General Bernardo O'Higgins",2019,989060
+"06","Región del Libertador General Bernardo O'Higgins",2020,1002317
+"06","Región del Libertador General Bernardo O'Higgins",2021,1015232
+"06","Región del Libertador General Bernardo O'Higgins",2022,1030334
+"06","Región del Libertador General Bernardo O'Higgins",2023,1045501
+"06","Región del Libertador General Bernardo O'Higgins",2024,1059405
+"06","Región del Libertador General Bernardo O'Higgins",2025,1072534
+"06","Región del Libertador General Bernardo O'Higgins",2026,1084828
+"06","Región del Libertador General Bernardo O'Higgins",2027,1096461
+"06","Región del Libertador General Bernardo O'Higgins",2028,1107528
+"06","Región del Libertador General Bernardo O'Higgins",2029,1118021
+"06","Región del Libertador General Bernardo O'Higgins",2030,1127960
+"06","Región del Libertador General Bernardo O'Higgins",2031,1137282
+"06","Región del Libertador General Bernardo O'Higgins",2032,1145925
+"06","Región del Libertador General Bernardo O'Higgins",2033,1153865
+"06","Región del Libertador General Bernardo O'Higgins",2034,1161069
+"06","Región del Libertador General Bernardo O'Higgins",2035,1167549
+"06","Región del Libertador General Bernardo O'Higgins",2036,1173338
+"06","Región del Libertador General Bernardo O'Higgins",2037,1178491
+"06","Región del Libertador General Bernardo O'Higgins",2038,1183035
+"06","Región del Libertador General Bernardo O'Higgins",2039,1187029
+"06","Región del Libertador General Bernardo O'Higgins",2040,1190509
+"06","Región del Libertador General Bernardo O'Higgins",2041,1193551
+"06","Región del Libertador General Bernardo O'Higgins",2042,1196149
+"06","Región del Libertador General Bernardo O'Higgins",2043,1198330
+"06","Región del Libertador General Bernardo O'Higgins",2044,1200083
+"06","Región del Libertador General Bernardo O'Higgins",2045,1201429
+"06","Región del Libertador General Bernardo O'Higgins",2046,1202367
+"06","Región del Libertador General Bernardo O'Higgins",2047,1202905
+"06","Región del Libertador General Bernardo O'Higgins",2048,1203022
+"06","Región del Libertador General Bernardo O'Higgins",2049,1202771
+"06","Región del Libertador General Bernardo O'Higgins",2050,1202112
+"07","Región del Maule",2002,943208
+"07","Región del Maule",2003,951344
+"07","Región del Maule",2004,959263
+"07","Región del Maule",2005,967314
+"07","Región del Maule",2006,975764
+"07","Región del Maule",2007,984404
+"07","Región del Maule",2008,993604
+"07","Región del Maule",2009,1003402
+"07","Región del Maule",2010,1013319
+"07","Región del Maule",2011,1023372
+"07","Región del Maule",2012,1033535
+"07","Región del Maule",2013,1043974
+"07","Región del Maule",2014,1055456
+"07","Región del Maule",2015,1067681
+"07","Región del Maule",2016,1080327
+"07","Región del Maule",2017,1093902
+"07","Región del Maule",2018,1108784
+"07","Región del Maule",2019,1124096
+"07","Región del Maule",2020,1137882
+"07","Región del Maule",2021,1151573
+"07","Región del Maule",2022,1167710
+"07","Región del Maule",2023,1184502
+"07","Región del Maule",2024,1199993
+"07","Región del Maule",2025,1214347
+"07","Región del Maule",2026,1227744
+"07","Región del Maule",2027,1240325
+"07","Región del Maule",2028,1252204
+"07","Región del Maule",2029,1263397
+"07","Región del Maule",2030,1273936
+"07","Región del Maule",2031,1283749
+"07","Región del Maule",2032,1292790
+"07","Región del Maule",2033,1301035
+"07","Región del Maule",2034,1308487
+"07","Región del Maule",2035,1315160
+"07","Región del Maule",2036,1321082
+"07","Región del Maule",2037,1326307
+"07","Región del Maule",2038,1330846
+"07","Región del Maule",2039,1334760
+"07","Región del Maule",2040,1338077
+"07","Región del Maule",2041,1340850
+"07","Región del Maule",2042,1343091
+"07","Región del Maule",2043,1344822
+"07","Región del Maule",2044,1346043
+"07","Región del Maule",2045,1346740
+"07","Región del Maule",2046,1346945
+"07","Región del Maule",2047,1346651
+"07","Región del Maule",2048,1345848
+"07","Región del Maule",2049,1344540
+"07","Región del Maule",2050,1342732
+"08","Región del Biobío",2002,1482240
+"08","Región del Biobío",2003,1492381
+"08","Región del Biobío",2004,1502036
+"08","Región del Biobío",2005,1511237
+"08","Región del Biobío",2006,1521017
+"08","Región del Biobío",2007,1531050
+"08","Región del Biobío",2008,1541181
+"08","Región del Biobío",2009,1551758
+"08","Región del Biobío",2010,1562473
+"08","Región del Biobío",2011,1573343
+"08","Región del Biobío",2012,1583956
+"08","Región del Biobío",2013,1593754
+"08","Región del Biobío",2014,1603738
+"08","Región del Biobío",2015,1614059
+"08","Región del Biobío",2016,1624189
+"08","Región del Biobío",2017,1634725
+"08","Región del Biobío",2018,1646389
+"08","Región del Biobío",2019,1658634
+"08","Región del Biobío",2020,1669286
+"08","Región del Biobío",2021,1679338
+"08","Región del Biobío",2022,1692032
+"08","Región del Biobío",2023,1705769
+"08","Región del Biobío",2024,1717988
+"08","Región del Biobío",2025,1728459
+"08","Región del Biobío",2026,1737398
+"08","Región del Biobío",2027,1745326
+"08","Región del Biobío",2028,1752354
+"08","Región del Biobío",2029,1758547
+"08","Región del Biobío",2030,1763881
+"08","Región del Biobío",2031,1768309
+"08","Región del Biobío",2032,1771754
+"08","Región del Biobío",2033,1774192
+"08","Región del Biobío",2034,1775622
+"08","Región del Biobío",2035,1776063
+"08","Región del Biobío",2036,1775567
+"08","Región del Biobío",2037,1774188
+"08","Región del Biobío",2038,1771991
+"08","Región del Biobío",2039,1769013
+"08","Región del Biobío",2040,1765340
+"08","Región del Biobío",2041,1761015
+"08","Región del Biobío",2042,1756063
+"08","Región del Biobío",2043,1750483
+"08","Región del Biobío",2044,1744282
+"08","Región del Biobío",2045,1737467
+"08","Región del Biobío",2046,1730054
+"08","Región del Biobío",2047,1722042
+"08","Región del Biobío",2048,1713413
+"08","Región del Biobío",2049,1704170
+"08","Región del Biobío",2050,1694303
+"09","Región de La Araucanía",2002,903734
+"09","Región de La Araucanía",2003,908855
+"09","Región de La Araucanía",2004,913993
+"09","Región de La Araucanía",2005,919231
+"09","Región de La Araucanía",2006,924668
+"09","Región de La Araucanía",2007,930543
+"09","Región de La Araucanía",2008,936744
+"09","Región de La Araucanía",2009,943234
+"09","Región de La Araucanía",2010,949712
+"09","Región de La Araucanía",2011,956263
+"09","Región de La Araucanía",2012,962981
+"09","Región de La Araucanía",2013,969575
+"09","Región de La Araucanía",2014,976506
+"09","Región de La Araucanía",2015,983861
+"09","Región de La Araucanía",2016,991293
+"09","Región de La Araucanía",2017,999594
+"09","Región de La Araucanía",2018,1009478
+"09","Región de La Araucanía",2019,1020169
+"09","Región de La Araucanía",2020,1030690
+"09","Región de La Araucanía",2021,1041687
+"09","Región de La Araucanía",2022,1054783
+"09","Región de La Araucanía",2023,1068971
+"09","Región de La Araucanía",2024,1082535
+"09","Región de La Araucanía",2025,1095287
+"09","Región de La Araucanía",2026,1107216
+"09","Región de La Araucanía",2027,1118598
+"09","Región de La Araucanía",2028,1129538
+"09","Región de La Araucanía",2029,1140020
+"09","Región de La Araucanía",2030,1150002
+"09","Región de La Araucanía",2031,1159461
+"09","Región de La Araucanía",2032,1168341
+"09","Región de La Araucanía",2033,1176629
+"09","Región de La Araucanía",2034,1184330
+"09","Región de La Araucanía",2035,1191445
+"09","Región de La Araucanía",2036,1197989
+"09","Región de La Araucanía",2037,1204005
+"09","Región de La Araucanía",2038,1209506
+"09","Región de La Araucanía",2039,1214498
+"09","Región de La Araucanía",2040,1218987
+"09","Región de La Araucanía",2041,1222994
+"09","Región de La Araucanía",2042,1226538
+"09","Región de La Araucanía",2043,1229590
+"09","Región de La Araucanía",2044,1232188
+"09","Región de La Araucanía",2045,1234297
+"09","Región de La Araucanía",2046,1235921
+"09","Región de La Araucanía",2047,1237066
+"09","Región de La Araucanía",2048,1237731
+"09","Región de La Araucanía",2049,1237912
+"09","Región de La Araucanía",2050,1237593
+"10","Región de Los Lagos",2002,745107
+"10","Región de Los Lagos",2003,754661
+"10","Región de Los Lagos",2004,763805
+"10","Región de Los Lagos",2005,772817
+"10","Región de Los Lagos",2006,781638
+"10","Región de Los Lagos",2007,790460
+"10","Región de Los Lagos",2008,799629
+"10","Región de Los Lagos",2009,809113
+"10","Región de Los Lagos",2010,818383
+"10","Región de Los Lagos",2011,827113
+"10","Región de Los Lagos",2012,835145
+"10","Región de Los Lagos",2013,842568
+"10","Región de Los Lagos",2014,850002
+"10","Región de Los Lagos",2015,857463
+"10","Región de Los Lagos",2016,865041
+"10","Región de Los Lagos",2017,873516
+"10","Región de Los Lagos",2018,883238
+"10","Región de Los Lagos",2019,893499
+"10","Región de Los Lagos",2020,902975
+"10","Región de Los Lagos",2021,912639
+"10","Región de Los Lagos",2022,924500
+"10","Región de Los Lagos",2023,937147
+"10","Región de Los Lagos",2024,949149
+"10","Región de Los Lagos",2025,960522
+"10","Región de Los Lagos",2026,971081
+"10","Región de Los Lagos",2027,981107
+"10","Región de Los Lagos",2028,990666
+"10","Región de Los Lagos",2029,999743
+"10","Región de Los Lagos",2030,1008336
+"10","Región de Los Lagos",2031,1016383
+"10","Región de Los Lagos",2032,1023823
+"10","Región de Los Lagos",2033,1030685
+"10","Región de Los Lagos",2034,1036903
+"10","Región de Los Lagos",2035,1042497
+"10","Región de Los Lagos",2036,1047518
+"10","Región de Los Lagos",2037,1051987
+"10","Región de Los Lagos",2038,1055921
+"10","Región de Los Lagos",2039,1059379
+"10","Región de Los Lagos",2040,1062363
+"10","Región de Los Lagos",2041,1064924
+"10","Región de Los Lagos",2042,1067067
+"10","Región de Los Lagos",2043,1068783
+"10","Región de Los Lagos",2044,1070072
+"10","Región de Los Lagos",2045,1070937
+"10","Región de Los Lagos",2046,1071396
+"10","Región de Los Lagos",2047,1071424
+"10","Región de Los Lagos",2048,1071020
+"10","Región de Los Lagos",2049,1070196
+"10","Región de Los Lagos",2050,1068956
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2002,92642
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2003,93386
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2004,94111
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2005,94811
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2006,95508
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2007,96259
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2008,97080
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2009,97866
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2010,98631
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2011,99330
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2012,99990
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2013,100626
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2014,101281
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2015,101951
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2016,102646
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2017,103277
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2018,103851
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2019,104432
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2020,104797
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2021,105151
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2022,105667
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2023,106216
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2024,106673
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2025,107006
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2026,107262
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2027,107462
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2028,107622
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2029,107754
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2030,107852
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2031,107918
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2032,107937
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2033,107924
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2034,107856
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2035,107759
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2036,107618
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2037,107442
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2038,107235
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2039,106991
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2040,106730
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2041,106451
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2042,106139
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2043,105816
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2044,105472
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2045,105098
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2046,104712
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2047,104290
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2048,103854
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2049,103391
+"11","Región de Aysén del General Carlos Ibáñez del Campo",2050,102902
+"12","Región de Magallanes y de la Antártica Chilena",2002,152318
+"12","Región de Magallanes y de la Antártica Chilena",2003,153266
+"12","Región de Magallanes y de la Antártica Chilena",2004,154188
+"12","Región de Magallanes y de la Antártica Chilena",2005,155145
+"12","Región de Magallanes y de la Antártica Chilena",2006,156169
+"12","Región de Magallanes y de la Antártica Chilena",2007,157267
+"12","Región de Magallanes y de la Antártica Chilena",2008,158439
+"12","Región de Magallanes y de la Antártica Chilena",2009,159689
+"12","Región de Magallanes y de la Antártica Chilena",2010,161015
+"12","Región de Magallanes y de la Antártica Chilena",2011,162372
+"12","Región de Magallanes y de la Antártica Chilena",2012,163750
+"12","Región de Magallanes y de la Antártica Chilena",2013,165198
+"12","Región de Magallanes y de la Antártica Chilena",2014,166688
+"12","Región de Magallanes y de la Antártica Chilena",2015,168295
+"12","Región de Magallanes y de la Antártica Chilena",2016,170123
+"12","Región de Magallanes y de la Antártica Chilena",2017,172135
+"12","Región de Magallanes y de la Antártica Chilena",2018,174150
+"12","Región de Magallanes y de la Antártica Chilena",2019,175859
+"12","Región de Magallanes y de la Antártica Chilena",2020,176841
+"12","Región de Magallanes y de la Antártica Chilena",2021,177493
+"12","Región de Magallanes y de la Antártica Chilena",2022,178431
+"12","Región de Magallanes y de la Antártica Chilena",2023,179255
+"12","Región de Magallanes y de la Antártica Chilena",2024,179854
+"12","Región de Magallanes y de la Antártica Chilena",2025,180325
+"12","Región de Magallanes y de la Antártica Chilena",2026,180645
+"12","Región de Magallanes y de la Antártica Chilena",2027,180873
+"12","Región de Magallanes y de la Antártica Chilena",2028,181008
+"12","Región de Magallanes y de la Antártica Chilena",2029,181067
+"12","Región de Magallanes y de la Antártica Chilena",2030,181041
+"12","Región de Magallanes y de la Antártica Chilena",2031,180940
+"12","Región de Magallanes y de la Antártica Chilena",2032,180732
+"12","Región de Magallanes y de la Antártica Chilena",2033,180431
+"12","Región de Magallanes y de la Antártica Chilena",2034,180029
+"12","Región de Magallanes y de la Antártica Chilena",2035,179533
+"12","Región de Magallanes y de la Antártica Chilena",2036,178952
+"12","Región de Magallanes y de la Antártica Chilena",2037,178293
+"12","Región de Magallanes y de la Antártica Chilena",2038,177561
+"12","Región de Magallanes y de la Antártica Chilena",2039,176772
+"12","Región de Magallanes y de la Antártica Chilena",2040,175936
+"12","Región de Magallanes y de la Antártica Chilena",2041,175068
+"12","Región de Magallanes y de la Antártica Chilena",2042,174176
+"12","Región de Magallanes y de la Antártica Chilena",2043,173251
+"12","Región de Magallanes y de la Antártica Chilena",2044,172300
+"12","Región de Magallanes y de la Antártica Chilena",2045,171331
+"12","Región de Magallanes y de la Antártica Chilena",2046,170327
+"12","Región de Magallanes y de la Antártica Chilena",2047,169305
+"12","Región de Magallanes y de la Antártica Chilena",2048,168253
+"12","Región de Magallanes y de la Antártica Chilena",2049,167185
+"12","Región de Magallanes y de la Antártica Chilena",2050,166083
+"13","Región Metropolitana de Santiago",2002,6318680
+"13","Región Metropolitana de Santiago",2003,6392739
+"13","Región Metropolitana de Santiago",2004,6462829
+"13","Región Metropolitana de Santiago",2005,6530557
+"13","Región Metropolitana de Santiago",2006,6597832
+"13","Región Metropolitana de Santiago",2007,6664942
+"13","Región Metropolitana de Santiago",2008,6733404
+"13","Región Metropolitana de Santiago",2009,6804465
+"13","Región Metropolitana de Santiago",2010,6875420
+"13","Región Metropolitana de Santiago",2011,6945449
+"13","Región Metropolitana de Santiago",2012,7017265
+"13","Región Metropolitana de Santiago",2013,7091938
+"13","Región Metropolitana de Santiago",2014,7172449
+"13","Región Metropolitana de Santiago",2015,7262887
+"13","Región Metropolitana de Santiago",2016,7375086
+"13","Región Metropolitana de Santiago",2017,7508487
+"13","Región Metropolitana de Santiago",2018,7654780
+"13","Región Metropolitana de Santiago",2019,7792973
+"13","Región Metropolitana de Santiago",2020,7869154
+"13","Región Metropolitana de Santiago",2021,7913369
+"13","Región Metropolitana de Santiago",2022,7967309
+"13","Región Metropolitana de Santiago",2023,8004143
+"13","Región Metropolitana de Santiago",2024,8026993
+"13","Región Metropolitana de Santiago",2025,8044240
+"13","Región Metropolitana de Santiago",2026,8053825
+"13","Región Metropolitana de Santiago",2027,8057997
+"13","Región Metropolitana de Santiago",2028,8057569
+"13","Región Metropolitana de Santiago",2029,8052648
+"13","Región Metropolitana de Santiago",2030,8043341
+"13","Región Metropolitana de Santiago",2031,8029340
+"13","Región Metropolitana de Santiago",2032,8010114
+"13","Región Metropolitana de Santiago",2033,7985458
+"13","Región Metropolitana de Santiago",2034,7955313
+"13","Región Metropolitana de Santiago",2035,7919919
+"13","Región Metropolitana de Santiago",2036,7879728
+"13","Región Metropolitana de Santiago",2037,7835313
+"13","Región Metropolitana de Santiago",2038,7787396
+"13","Región Metropolitana de Santiago",2039,7736772
+"13","Región Metropolitana de Santiago",2040,7684410
+"13","Región Metropolitana de Santiago",2041,7631149
+"13","Región Metropolitana de Santiago",2042,7577316
+"13","Región Metropolitana de Santiago",2043,7523010
+"13","Región Metropolitana de Santiago",2044,7468262
+"13","Región Metropolitana de Santiago",2045,7413125
+"13","Región Metropolitana de Santiago",2046,7357631
+"13","Región Metropolitana de Santiago",2047,7301813
+"13","Región Metropolitana de Santiago",2048,7245657
+"13","Región Metropolitana de Santiago",2049,7189106
+"13","Región Metropolitana de Santiago",2050,7132093
+"14","Región de Los Ríos",2002,368666
+"14","Región de Los Ríos",2003,369934
+"14","Región de Los Ríos",2004,371155
+"14","Región de Los Ríos",2005,372448
+"14","Región de Los Ríos",2006,373941
+"14","Región de Los Ríos",2007,375631
+"14","Región de Los Ríos",2008,377494
+"14","Región de Los Ríos",2009,379634
+"14","Región de Los Ríos",2010,381872
+"14","Región de Los Ríos",2011,384176
+"14","Región de Los Ríos",2012,386532
+"14","Región de Los Ríos",2013,388893
+"14","Región de Los Ríos",2014,391436
+"14","Región de Los Ríos",2015,394103
+"14","Región de Los Ríos",2016,396814
+"14","Región de Los Ríos",2017,399851
+"14","Región de Los Ríos",2018,403245
+"14","Región de Los Ríos",2019,406890
+"14","Región de Los Ríos",2020,410643
+"14","Región de Los Ríos",2021,414492
+"14","Región de Los Ríos",2022,419121
+"14","Región de Los Ríos",2023,424494
+"14","Región de Los Ríos",2024,429758
+"14","Región de Los Ríos",2025,434694
+"14","Región de Los Ríos",2026,439289
+"14","Región de Los Ríos",2027,443647
+"14","Región de Los Ríos",2028,447763
+"14","Región de Los Ríos",2029,451662
+"14","Región de Los Ríos",2030,455345
+"14","Región de Los Ríos",2031,458794
+"14","Región de Los Ríos",2032,461985
+"14","Región de Los Ríos",2033,464920
+"14","Región de Los Ríos",2034,467579
+"14","Región de Los Ríos",2035,469978
+"14","Región de Los Ríos",2036,472129
+"14","Región de Los Ríos",2037,474041
+"14","Región de Los Ríos",2038,475709
+"14","Región de Los Ríos",2039,477141
+"14","Región de Los Ríos",2040,478354
+"14","Región de Los Ríos",2041,479321
+"14","Región de Los Ríos",2042,480073
+"14","Región de Los Ríos",2043,480591
+"14","Región de Los Ríos",2044,480885
+"14","Región de Los Ríos",2045,480951
+"14","Región de Los Ríos",2046,480786
+"14","Región de Los Ríos",2047,480392
+"14","Región de Los Ríos",2048,479779
+"14","Región de Los Ríos",2049,478927
+"14","Región de Los Ríos",2050,477863
+"15","Región de Arica y Parinacota",2002,197425
+"15","Región de Arica y Parinacota",2003,199282
+"15","Región de Arica y Parinacota",2004,201195
+"15","Región de Arica y Parinacota",2005,203127
+"15","Región de Arica y Parinacota",2006,205101
+"15","Región de Arica y Parinacota",2007,207117
+"15","Región de Arica y Parinacota",2008,209300
+"15","Región de Arica y Parinacota",2009,211710
+"15","Región de Arica y Parinacota",2010,214335
+"15","Región de Arica y Parinacota",2011,217063
+"15","Región de Arica y Parinacota",2012,219857
+"15","Región de Arica y Parinacota",2013,222778
+"15","Región de Arica y Parinacota",2014,226020
+"15","Región de Arica y Parinacota",2015,229596
+"15","Región de Arica y Parinacota",2016,233928
+"15","Región de Arica y Parinacota",2017,238653
+"15","Región de Arica y Parinacota",2018,243402
+"15","Región de Arica y Parinacota",2019,248091
+"15","Región de Arica y Parinacota",2020,251347
+"15","Región de Arica y Parinacota",2021,253824
+"15","Región de Arica y Parinacota",2022,256783
+"15","Región de Arica y Parinacota",2023,259460
+"15","Región de Arica y Parinacota",2024,261704
+"15","Región de Arica y Parinacota",2025,263712
+"15","Región de Arica y Parinacota",2026,265378
+"15","Región de Arica y Parinacota",2027,266836
+"15","Región de Arica y Parinacota",2028,268134
+"15","Región de Arica y Parinacota",2029,269236
+"15","Región de Arica y Parinacota",2030,270223
+"15","Región de Arica y Parinacota",2031,271033
+"15","Región de Arica y Parinacota",2032,271674
+"15","Región de Arica y Parinacota",2033,272115
+"15","Región de Arica y Parinacota",2034,272379
+"15","Región de Arica y Parinacota",2035,272455
+"15","Región de Arica y Parinacota",2036,272366
+"15","Región de Arica y Parinacota",2037,272122
+"15","Región de Arica y Parinacota",2038,271774
+"15","Región de Arica y Parinacota",2039,271315
+"15","Región de Arica y Parinacota",2040,270802
+"15","Región de Arica y Parinacota",2041,270252
+"15","Región de Arica y Parinacota",2042,269685
+"15","Región de Arica y Parinacota",2043,269093
+"15","Región de Arica y Parinacota",2044,268485
+"15","Región de Arica y Parinacota",2045,267863
+"15","Región de Arica y Parinacota",2046,267217
+"15","Región de Arica y Parinacota",2047,266575
+"15","Región de Arica y Parinacota",2048,265915
+"15","Región de Arica y Parinacota",2049,265230
+"15","Región de Arica y Parinacota",2050,264560
+"16","Región de Ñuble",2002,454410
+"16","Región de Ñuble",2003,456809
+"16","Región de Ñuble",2004,459205
+"16","Región de Ñuble",2005,461656
+"16","Región de Ñuble",2006,464253
+"16","Región de Ñuble",2007,466931
+"16","Región de Ñuble",2008,469793
+"16","Región de Ñuble",2009,472901
+"16","Región de Ñuble",2010,476004
+"16","Región de Ñuble",2011,479143
+"16","Región de Ñuble",2012,482304
+"16","Región de Ñuble",2013,485426
+"16","Región de Ñuble",2014,488730
+"16","Región de Ñuble",2015,492204
+"16","Región de Ñuble",2016,495827
+"16","Región de Ñuble",2017,499898
+"16","Región de Ñuble",2018,504370
+"16","Región de Ñuble",2019,508771
+"16","Región de Ñuble",2020,513149
+"16","Región de Ñuble",2021,518374
+"16","Región de Ñuble",2022,525070
+"16","Región de Ñuble",2023,532609
+"16","Región de Ñuble",2024,539806
+"16","Región de Ñuble",2025,546430
+"16","Región de Ñuble",2026,552627
+"16","Región de Ñuble",2027,558490
+"16","Región de Ñuble",2028,564051
+"16","Región de Ñuble",2029,569333
+"16","Región de Ñuble",2030,574337
+"16","Región de Ñuble",2031,579054
+"16","Región de Ñuble",2032,583433
+"16","Región de Ñuble",2033,587480
+"16","Región de Ñuble",2034,591209
+"16","Región de Ñuble",2035,594595
+"16","Región de Ñuble",2036,597663
+"16","Región de Ñuble",2037,600404
+"16","Región de Ñuble",2038,602856
+"16","Región de Ñuble",2039,605016
+"16","Región de Ñuble",2040,606890
+"16","Región de Ñuble",2041,608502
+"16","Región de Ñuble",2042,609850
+"16","Región de Ñuble",2043,610927
+"16","Región de Ñuble",2044,611756
+"16","Región de Ñuble",2045,612318
+"16","Región de Ñuble",2046,612644
+"16","Región de Ñuble",2047,612696
+"16","Región de Ñuble",2048,612510
+"16","Región de Ñuble",2049,612049
+"16","Región de Ñuble",2050,611304
