@@ -12,7 +12,7 @@
   <!-- Nuestro propio estilo -->
   <style>
     body { font-family: Arial, sans-serif; margin: 20px; }
-    #mapa { height: 600px; max-width: 500px; }
+    #mapa { height: 600px; max-width: 500px; background: #f5f5f5; }
   </style>
 </head>
 
@@ -32,20 +32,29 @@
     // 1. Crear el mapa dentro del div "mapa", centrado en Chile
     const mapa = L.map("mapa").setView([-37, -71], 4);
 
-    // 2. Agregar el mapa base (calles, mar, países) de OpenStreetMap
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 10,
-      attribution: "&copy; OpenStreetMap"
-    }).addTo(mapa);
+ // 2. Citar la fuente del mapa (ya no usamos el fondo de OpenStreetMap)
+    mapa.attributionControl.addAttribution("Mapa: chilemapas / SUBDERE");
 
     // 3. Leer el archivo de regiones y dibujarlo sobre el mapa
+    const estiloNormal    = { color: "#ffffff", weight: 1, fillColor: "#3b82f6", fillOpacity: 0.7 };
+    const estiloResaltado = { color: "#1e293b", weight: 2.5, fillOpacity: 0.9 };
+
     fetch("datos/regiones.geojson")
       .then(respuesta => respuesta.json())
       .then(regiones => {
         L.geoJSON(regiones, {
-          style: { color: "#333", weight: 1, fillColor: "#3b82f6", fillOpacity: 0.5 },
+          style: estiloNormal,
           onEachFeature: (region, capa) => {
-            capa.bindTooltip("Región " + region.properties.codigo_region);
+            capa.bindTooltip("Región " + region.properties.codigo_region, { sticky: true });
+
+            // Al pasar el cursor: resaltar la región
+            capa.on("mouseover", () => {
+              capa.setStyle(estiloResaltado);
+              capa.bringToFront();
+            });
+
+            // Al sacar el cursor: volver al estilo normal
+            capa.on("mouseout", () => capa.setStyle(estiloNormal));
           }
         }).addTo(mapa);
       });
