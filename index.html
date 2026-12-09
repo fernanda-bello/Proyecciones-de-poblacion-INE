@@ -11,8 +11,27 @@
 
   <!-- Nuestro propio estilo -->
   <style>
-    body { font-family: Arial, sans-serif; margin: 20px; }
-    #mapa { height: 600px; max-width: 500px; background: #ffffff; border: 1px solid #ddd; }
+    body { font-family: Arial, sans-serif; margin: 20px; color: #1e293b; }
+
+    /* Contenedor: mapa a la izquierda, panel a la derecha */
+    .contenedor { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+
+    #mapa { height: 600px; width: 500px; max-width: 100%; background: #ffffff; border: 1px solid #ddd; }
+
+    /* Selector de año */
+    .selector { margin: 10px 0 16px; }
+    .selector input { width: 320px; max-width: 100%; vertical-align: middle; }
+    #anio-texto { font-size: 1.4em; font-weight: bold; margin-left: 10px; }
+    #tipo-dato { color: #64748b; margin-left: 6px; }
+
+    /* Panel con el detalle de la región */
+    #panel { width: 300px; padding: 16px; border: 1px solid #ddd; border-radius: 6px; background: #f8fafc; }
+    #panel h3 { margin-top: 0; }
+    .cifra { font-size: 1.8em; font-weight: bold; }
+    .sube { color: #15803d; }
+    .baja { color: #b91c1c; }
+
+    /* Leyenda */
     .leyenda { background: white; padding: 8px 10px; line-height: 20px; border-radius: 4px; }
     .leyenda i { width: 16px; height: 16px; float: left; margin-right: 6px; opacity: 0.9; }
   </style>
@@ -21,10 +40,25 @@
 <body>
   <h1>Proyecciones de población de Chile por región</h1>
   <p>Datos: INE, Estimaciones y Proyecciones de Población base 2024. Elaborado por Fernanda Bello.</p>
-  <h2 id="titulo-anio"></h2>
 
-  <!-- Espacio donde se va a dibujar el mapa -->
-  <div id="mapa"></div>
+  <!-- Selector de año: una barra deslizante de 2002 a 2050 -->
+  <div class="selector">
+    <label for="selector-anio">Año:</label>
+    <input type="range" id="selector-anio" min="2002" max="2050" step="1" value="2026">
+    <span id="anio-texto">2026</span>
+    <span id="tipo-dato"></span>
+  </div>
+
+  <div class="contenedor">
+    <!-- Espacio donde se va a dibujar el mapa -->
+    <div id="mapa"></div>
+
+    <!-- Panel que se llena al hacer clic en una región -->
+    <div id="panel">
+      <h3>Haz clic en una región</h3>
+      <p>Para ver su población en el año seleccionado y cómo cambia respecto a 2024, año del último censo.</p>
+    </div>
+  </div>
 
   <!-- Leaflet: la librería (JavaScript) -->
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
@@ -35,7 +69,9 @@
     // ---------------------------------------------------------------------
     // 0. CONFIGURACIÓN
     // ---------------------------------------------------------------------
-    const anio = 2026;   // año que se muestra (en el paso 3 lo elegirá la persona)
+    let anio = 2026;              // año seleccionado: ahora es "let" porque va a cambiar
+    let regionSeleccionada = null; // código de la región en la que se hizo clic
+    const anioCenso = 2024;       // año de referencia para calcular la variación
 
     // Cortes de población y colores (de claro a oscuro).
     // Los cortes son fijos para que los colores se puedan comparar entre años.
@@ -58,8 +94,6 @@
     // ---------------------------------------------------------------------
     const mapa = L.map("mapa").setView([-37, -71], 4);
     mapa.attributionControl.addAttribution("Mapa: chilemapas / SUBDERE | Datos: INE");
-
-    document.getElementById("titulo-anio").textContent = "Población estimada al 30 de junio de " + anio;
 
     // ---------------------------------------------------------------------
     // 2. LEER LOS DATOS (CSV) Y DEJARLOS EN UNA TABLA DE BÚSQUEDA
@@ -93,33 +127,90 @@
 
       const { poblacion, nombres } = leerCSV(textoCSV);
 
-      // Estilo de cada región según su población en el año elegido
+      // 3.1 Estilo de cada región según su población en el año elegido
       function estiloRegion(region) {
         const codigo = region.properties.codigo_region;
+        const seleccionada = codigo === regionSeleccionada;
         return {
-          color: "#ffffff", weight: 1, fillOpacity: 0.9,
+          color: seleccionada ? "#f59e0b" : "#ffffff",   // borde naranjo si está seleccionada
+          weight: seleccionada ? 3 : 1,
+          fillOpacity: 0.9,
           fillColor: colorSegunPoblacion(poblacion[codigo][anio])
         };
       }
 
+      // 3.2 Llenar el panel con los datos de una región
+      function actualizarPanel() {
+        if (regionSeleccionada === null) return;   // si no hay región elegida, no hacer nada
+
+        const codigo   = regionSeleccionada;
+        const valor    = poblacion[codigo][anio];
+        const valorRef = poblacion[codigo][anioCenso];
+        const variacion = (valor - valorRef) / valorRef * 100;
+
+        let textoVariacion = "Es el año de referencia.";
+        if (anio !== anioCenso) {
+          const clase = variacion >= 0 ? "sube" : "baja";
+          const signo = variacion >= 0 ? "+" : "";
+          textoVariacion = '<span class="' + clase + '">' + signo +
+            variacion.toFixed(1).replace(".", ",") + "%</span> respecto a " + anioCenso;
+        }
+
+        document.getElementById("panel").innerHTML =
+          "<h3>" + nombres[codigo] + "</h3>" +
+          "<p>Población en " + anio + ":</p>" +
+          '<p class="cifra">' + formato(valor) + "</p>" +
+          "<p>" + textoVariacion + "</p>";
+      }
+
+      // 3.3 Texto de la etiqueta que aparece al pasar el cursor
+      function textoEtiqueta(codigo) {
+        return "<b>" + nombres[codigo] + "</b><br>" + formato(poblacion[codigo][anio]) + " personas";
+      }
+
+      // 3.4 Dibujar las regiones
       const capaRegiones = L.geoJSON(regiones, {
         style: estiloRegion,
         onEachFeature: (region, capa) => {
           const codigo = region.properties.codigo_region;
 
-          capa.bindTooltip(
-            "<b>" + nombres[codigo] + "</b><br>" +
-            formato(poblacion[codigo][anio]) + " personas",
-            { sticky: true }
-          );
+          capa.bindTooltip(textoEtiqueta(codigo), { sticky: true });
 
           capa.on("mouseover", () => {
             capa.setStyle({ color: "#1e293b", weight: 2.5 });
             capa.bringToFront();
           });
           capa.on("mouseout", () => capaRegiones.resetStyle(capa));
+
+          // Al hacer clic: guardar la región elegida, redibujar y llenar el panel
+          capa.on("click", () => {
+            regionSeleccionada = codigo;
+            capaRegiones.setStyle(estiloRegion);
+            actualizarPanel();
+          });
         }
       }).addTo(mapa);
+
+      // 3.5 Cuando la persona mueve el selector de año
+      const selector = document.getElementById("selector-anio");
+
+      function cambiarAnio() {
+        anio = Number(selector.value);
+        document.getElementById("anio-texto").textContent = anio;
+        document.getElementById("tipo-dato").textContent =
+          anio <= anioCenso ? "(estimación)" : "(proyección)";
+        capaRegiones.setStyle(estiloRegion);   // recolorear todas las regiones
+
+        // actualizar la etiqueta de cada región con la cifra del nuevo año
+        capaRegiones.eachLayer(capa => {
+          capa.setTooltipContent(textoEtiqueta(capa.feature.properties.codigo_region));
+        });
+
+        actualizarPanel();                     // actualizar el panel si hay región elegida
+      }
+
+      selector.addEventListener("input", cambiarAnio);
+      cambiarAnio();   // ejecutar una vez al inicio para dejar todo sincronizado
     });
 
     // ---------------------------------------------------------------------
