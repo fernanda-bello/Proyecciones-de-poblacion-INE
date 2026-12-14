@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Proyecciones de población de Chile</title>
 <meta name="claude:search" content="Panel interactivo de las estimaciones y proyecciones de población del INE base 2024 para las 16 regiones de Chile, 2002 a 2050. Se elige región, sexo, grupo de edad y año, y se ven tarjetas de indicadores, un mapa coroplético, una pirámide de población y la evolución en el tiempo. Estilo de panel estadístico con tarjetas grises, cifras en azul y acentos naranjos.">
+<meta name="description" content="Visualización interactiva de las estimaciones y proyecciones de población del INE (base 2024) para las 16 regiones de Chile, 2002-2050, por sexo y grupo de edad. Elaborada por Fernanda Bello.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
 <style>
 /* VOICE: panel estadístico sobrio, como un tablero de un instituto de estadísticas.
    IDEA: la ficha regional del informe del INE, hecha interactiva.
    PICTURE: mapa de Chile coloreado + pirámide de población que cambian con el año.
-   COLOUR and TYPE: azul profundo para cifras, naranjo para alertas, tarjetas gris claro; Figtree.
+   COLOUR and TYPE: azul profundo para cifras, naranjo para alertas, tarjetas gris claro; Montserrat.
    LAYOUT: aviso, filtros, título, tarjetas, luego mapa a la izquierda y gráficos a la derecha. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131c);--card:light-dark(#f2f3f8,#1b2030);--ink:light-dark(#1d2233,#e8eaf2);--mute:light-dark(#5d6378,#a3a9bd);--blue:light-dark(#0b3aa4,#8fb0ff);--orange:light-dark(#f04e12,#ff7a45);--line:light-dark(#d9dce6,#2c3346);--h:light-dark(#2d5fd8,#7ea2ff);--m:light-dark(#f27a3f,#ff9a6a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px}
 h1,h2{line-height:1.1;text-wrap:balance;margin:0}
 .box{background:var(--card);border-radius:16px}
@@ -28,6 +29,7 @@ h1,h2{line-height:1.1;text-wrap:balance;margin:0}
 <div class="wrap">
 
 <style>
+.logo-top{display:block;height:80px;width:auto;margin:0 0 18px}
 .top h1{font-size:clamp(26px,3.4vw,36px);color:var(--ink);font-weight:800}
 .top p{color:var(--mute);margin:6px 0 18px}
 .aviso{border-left:4px solid var(--orange);border-radius:0 12px 12px 0;padding:14px 18px;margin-bottom:22px}
@@ -35,8 +37,9 @@ h1,h2{line-height:1.1;text-wrap:balance;margin:0}
 .aviso b{font-weight:700}.aviso .n{color:var(--orange);font-weight:800}
 </style>
 <header class="top">
+  <img class="logo-top" src="imagenes/logo-cipem.png" alt="CIPEM: Conocimiento e Investigación en Personas Mayores, Los Héroes y Universidad del Desarrollo" width="700" height="283">
   <h1>Proyecciones de población de Chile, 2002–2050</h1>
-  <p>Estimaciones y Proyecciones de Población (EEPP) base 2024 del INE, por región, sexo y edad. Elaborado por Fernanda Bello.</p>
+  <p>Estimaciones y Proyecciones de Población (EEPP) base 2024 del INE, por región, sexo y edad.</p>
 </header>
 <div class="aviso box" id="aviso">
   <b>Hasta 2024 son estimaciones; desde 2025, proyecciones.</b> Las proyecciones se basan en supuestos de fecundidad, mortalidad y migración que el INE revisa periódicamente. Los datos por comuna (base 2024) se publicarán en abril de 2027.
@@ -47,13 +50,13 @@ h1,h2{line-height:1.1;text-wrap:balance;margin:0}
 <style>
 .filtros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:16px 18px}
 .filtros label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
-select{width:100%;font:500 16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px}
+select{width:100%;font:500 16px Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px}
 select:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .anio{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;margin-top:12px}
 .anio input{flex:1;min-width:180px;accent-color:var(--blue);height:44px}
-.anio output{font:800 28px Figtree,sans-serif;color:var(--blue);min-width:70px}
+.anio output{font:800 28px Montserrat,sans-serif;color:var(--blue);min-width:70px}
 .tipo{font-size:14px;color:var(--mute)}
-.play{font:700 15px Figtree,sans-serif;border:0;border-radius:10px;background:var(--blue);color:var(--bg);padding:0 16px;min-height:44px;cursor:pointer}
+.play{font:700 15px Montserrat,sans-serif;border:0;border-radius:10px;background:var(--blue);color:var(--bg);padding:0 16px;min-height:44px;cursor:pointer}
 @media(max-width:800px){.filtros{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="filtros box" aria-label="Filtros">
@@ -92,22 +95,24 @@ select:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid 
 .panel h3{margin:0 0 4px;font-size:18px;font-weight:700}
 .panel .sub{margin:0 0 10px;font-size:14px;color:var(--mute)}
 .panel-mapa{display:flex;flex-direction:column}
-#mapa{flex:1;min-height:560px;border-radius:12px;background:var(--bg)}
-.leaflet-container{font-family:Figtree,system-ui,sans-serif;background:var(--bg)}
-.ley{background:var(--bg);color:var(--ink);padding:8px 10px;border-radius:8px;font-size:13px;line-height:20px}
+#mapa{height:680px;flex:none;border-radius:12px;background:var(--bg)}
+.leaflet-container{font-family:Montserrat,system-ui,sans-serif;background:var(--bg)}
+.ley{color:var(--ink);font-size:13px;line-height:20px;margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.ley b{flex-basis:100%}
 .ley i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border-radius:3px}
 .fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 #evol{min-height:220px;cursor:pointer}
 .clave{display:flex;gap:16px;font-size:14px;color:var(--mute);margin-bottom:6px}
 .clave i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-svg text{font-family:Figtree,system-ui,sans-serif}
-@media(max-width:900px){.graficos{grid-template-columns:minmax(0,1fr)}#mapa{min-height:520px}}
+svg text{font-family:Montserrat,system-ui,sans-serif}
+@media(max-width:900px){.graficos{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="graficos">
   <div class="panel box panel-mapa">
     <h3 id="mapa-tit">Población por región</h3>
-    <p class="sub">Haz clic en una región para seleccionarla.</p>
+    <p class="sub">Haz clic en una región para seleccionarla. Vuelve a hacer clic para ver todo Chile.</p>
     <div id="mapa" role="img" aria-label="Mapa de las regiones de Chile"></div>
+    <div class="ley" id="leyenda"></div>
   </div>
   <div style="display:grid;gap:16px">
     <div class="panel box">
@@ -127,12 +132,61 @@ svg text{font-family:Figtree,system-ui,sans-serif}
 <style>
 .pie{margin-top:26px;font-size:14px;color:var(--mute)}
 .pie a{color:var(--blue)}
+.defs{border-top:1px solid var(--line);padding-top:14px}
+.defs summary{cursor:pointer;color:var(--blue);font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
+.defs summary::-webkit-details-marker{display:none}.defs summary{list-style:none}
+.defs summary::before{content:"▸";margin-right:8px}.defs[open] summary::before{content:"▾"}
+.defs summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.defs dl{margin:6px 0 0}
+.defs dt{font-weight:700;color:var(--ink);margin-top:14px}
+.defs dd{margin:2px 0 0;max-width:110ch}
+.refs p{margin:4px 0 8px;padding-left:2em;text-indent:-2em;overflow-wrap:anywhere}
+.autoria{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:16px}
+.autoria img{height:56px;width:auto;flex:none}
+.autoria p{margin:0;flex:1;font-weight:600;color:var(--ink)}
 
 </style>
 <footer class="pie">
-  Fuente: Instituto Nacional de Estadísticas (2026), Estimaciones y Proyecciones de Población base 2024 nivel regional. Población al 30 de junio de cada año. Mapa: paquete chilemapas (SUBDERE).
-  Índice de envejecimiento: personas de 60 años o más por cada 100 menores de 15. Relación de dependencia: personas de 0 a 14 y de 65 años o más por cada 100 de 15 a 64 (definiciones del INE).
-  <a href="https://github.com/fernanda-bello/Proyecciones-de-poblacion-INE">Código en GitHub</a>
+  <details class="defs">
+    <summary>Definiciones y alcance de los datos</summary>
+    <dl>
+      <dt>Elaboración</dt>
+      <dd>Página diseñada y programada por Fernanda Bello. Procesamiento de datos en R (paquetes readxl, dplyr, sf y chilemapas); página web en HTML, CSS y JavaScript con la librería Leaflet 1.9.4. El código y los scripts están en <a href="https://github.com/fernanda-bello/Proyecciones-de-poblacion-INE">GitHub</a>.</dd>
+
+      <dt>Fuente de los datos</dt>
+      <dd>Instituto Nacional de Estadísticas (INE), Estimaciones y Proyecciones de Población (EEPP) base 2024, nivel regional: base de datos y tabulados (noviembre de 2026). Las cifras procesadas se validaron contra el informe de resultados del INE (fichas nacional y regionales).</dd>
+
+      <dt>Población</dt>
+      <dd>Población residente al 30 de junio de cada año. De 2002 a 2024 son estimaciones; de 2025 a 2050, proyecciones basadas en supuestos de fecundidad, mortalidad y migración que el INE revisa periódicamente.</dd>
+
+      <dt>Territorio</dt>
+      <dd>Las 16 regiones de Chile y el total nacional. Los resultados por comuna de la base 2024 aún no están publicados: el INE los anuncia para abril de 2027.</dd>
+
+      <dt>Grupos de edad</dt>
+      <dd>Edades simples agrupadas en tramos de cinco años (0-4 a 95-99) y un último tramo de 100 años y más. El grupo de personas mayores se define como 60 años y más.</dd>
+
+      <dt>Variación respecto a 2024</dt>
+      <dd>Cambio porcentual de la selección respecto a 2024, año del Censo de Población y Vivienda que sirve de base a las proyecciones.</dd>
+
+      <dt>Mujeres e índice de masculinidad</dt>
+      <dd>Porcentaje de mujeres en la selección, y número de hombres por cada 100 mujeres.</dd>
+
+      <dt>Índice de envejecimiento</dt>
+      <dd>Personas de 60 años o más por cada 100 menores de 15 años (definición del INE). Sobre 100 indica que hay más personas mayores que niños.</dd>
+
+      <dt>Relación de dependencia</dt>
+      <dd>Personas de 0 a 14 años y de 65 años o más por cada 100 personas de 15 a 64 años (definición del INE, que usa 65 años para este indicador).</dd>
+
+      <dt>Referencias</dt>
+      <dd class="refs">
+        <p>Instituto Nacional de Estadísticas. (2026). <i>Estimaciones y proyecciones de población (EEPP) base 2024 nivel regional</i> [Base de datos]. <a href="https://www.ine.gob.cl/estadisticas-por-tema/demografia-y-poblacion/estimaciones-y-proyecciones-de-poblacion">https://www.ine.gob.cl/estadisticas-por-tema/demografia-y-poblacion/estimaciones-y-proyecciones-de-poblacion</a></p>
+      </dd>
+    </dl>
+  </details>
+  <div class="autoria">
+    <img src="imagenes/logo-cipem.png" alt="CIPEM" width="700" height="283">
+    <p>Página elaborada por Fernanda Bello · Datos: INE.</p>
+  </div>
 </footer>
 </div>
 
@@ -236,7 +290,15 @@ function tarjetas() {
 // ---------------------------------------------------------------------------
 // 3. MAPA
 // ---------------------------------------------------------------------------
-const mapa = L.map("mapa", { zoomSnap: 0.25, attributionControl: true }).setView([-38, -71], 4);
+// Mapa fijo: sin zoom ni arrastre, para que se vea igual en cualquier dispositivo.
+// zoomSnap: 0 permite zoom fraccionario, así Chile llena siempre el alto del recuadro.
+const mapa = L.map("mapa", {
+  zoomControl: false, scrollWheelZoom: false, doubleClickZoom: false, touchZoom: false,
+  boxZoom: false, keyboard: false, dragging: false, zoomSnap: 0, attributionControl: true
+}).setView([-38, -71], 4);
+const CHILE = [[-56, -76], [-17.5, -66]];   // límites del Chile continental
+function encuadrar() { mapa.invalidateSize(); mapa.fitBounds(CHILE, { padding: [8, 8] }); }
+new ResizeObserver(encuadrar).observe($("mapa"));   // si cambia el ancho de la pantalla, se vuelve a encuadrar
 mapa.attributionControl.setPrefix(false).addAttribution("Mapa: chilemapas / SUBDERE · Datos: INE");
 let capa = null, cortes = [], colores = [];
 const AZUL = ["#dbe6fb","#adc6f3","#7ba2e8","#4a7bd8","#2153b9","#0b3aa4"];
@@ -261,14 +323,12 @@ function estilo(f) {
   return { fillColor: color(valorMapa(cod)), fillOpacity: 0.95, color: elegida ? css("--orange") : "#ffffff", weight: elegida ? 3 : 0.8 };
 }
 
-const leyenda = L.control({ position: "bottomright" });
-leyenda.onAdd = () => L.DomUtil.create("div", "ley");
-leyenda.addTo(mapa);
+// La leyenda va debajo del mapa (no encima), para que no tape ninguna región en pantallas angostas
 function dibujarLeyenda() {
   const f = v => st.ind === "pob" ? (v >= 1e6 ? pct(v / 1e6) + " M" : Math.round(v / 1000) + " mil") : pct(v, st.ind === "ie" ? 0 : 1);
   const et = colores.map((_, i) => i === 0 ? `Menos de ${f(cortes[0])}` : i === 5 ? `${f(cortes[4])} o más` : `${f(cortes[i - 1])} a ${f(cortes[i])}`);
-  document.querySelector(".ley").innerHTML = `<b>${$("f-ind").selectedOptions[0].text}</b><br>` +
-    et.map((t, i) => `<i style="background:${colores[i]}"></i>${t}`).join("<br>");
+  $("leyenda").innerHTML = `<b>${$("f-ind").selectedOptions[0].text}</b>` +
+    et.map((t, i) => `<span><i style="background:${colores[i]}"></i>${t}</span>`).join("");
   $("mapa-tit").textContent = `${$("f-ind").selectedOptions[0].text} por región, ${st.anio}`;
 }
 
@@ -391,8 +451,7 @@ Promise.all([
       l.on("mouseout", () => capa.resetStyle(l));
     }
   }).addTo(mapa);
-  mapa.invalidateSize();
-  mapa.fitBounds([[-56, -76], [-17.5, -66]]);
+  encuadrar();
   $("carga").remove();
   todo(false);
 }).catch(() => { $("carga").textContent = "No se pudieron cargar los datos. Esta página necesita los archivos datos/regiones.geojson y datos/poblacion_sexo_edad.csv junto a ella: ábrela desde GitHub Pages o desde la vista publicada, no como archivo suelto."; $("aviso").after($("carga")); });
