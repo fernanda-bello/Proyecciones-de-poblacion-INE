@@ -1,239 +1,402 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Proyecciones de población de Chile</title>
-
-  <!-- Leaflet: hoja de estilos (CSS) de la librería de mapas -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
-        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
-
-  <!-- Nuestro propio estilo -->
-  <style>
-    body { font-family: Arial, sans-serif; margin: 20px; color: #1e293b; }
-
-    /* Contenedor: mapa a la izquierda, panel a la derecha */
-    .contenedor { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
-
-    #mapa { height: 600px; width: 500px; max-width: 100%; background: #ffffff; border: 1px solid #ddd; }
-
-    /* Selector de año */
-    .selector { margin: 10px 0 16px; }
-    .selector input { width: 320px; max-width: 100%; vertical-align: middle; }
-    #anio-texto { font-size: 1.4em; font-weight: bold; margin-left: 10px; }
-    #tipo-dato { color: #64748b; margin-left: 6px; }
-
-    /* Panel con el detalle de la región */
-    #panel { width: 300px; padding: 16px; border: 1px solid #ddd; border-radius: 6px; background: #f8fafc; }
-    #panel h3 { margin-top: 0; }
-    .cifra { font-size: 1.8em; font-weight: bold; }
-    .sube { color: #15803d; }
-    .baja { color: #b91c1c; }
-
-    /* Leyenda */
-    .leyenda { background: white; padding: 8px 10px; line-height: 20px; border-radius: 4px; }
-    .leyenda i { width: 16px; height: 16px; float: left; margin-right: 6px; opacity: 0.9; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecciones de población de Chile</title>
+<meta name="claude:search" content="Panel interactivo de las estimaciones y proyecciones de población del INE base 2024 para las 16 regiones de Chile, 2002 a 2050. Se elige región, sexo, grupo de edad y año, y se ven tarjetas de indicadores, un mapa coroplético, una pirámide de población y la evolución en el tiempo. Estilo de panel estadístico con tarjetas grises, cifras en azul y acentos naranjos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<style>
+/* VOICE: panel estadístico sobrio, como un tablero de un instituto de estadísticas.
+   IDEA: la ficha regional del informe del INE, hecha interactiva.
+   PICTURE: mapa de Chile coloreado + pirámide de población que cambian con el año.
+   COLOUR and TYPE: azul profundo para cifras, naranjo para alertas, tarjetas gris claro; Figtree.
+   LAYOUT: aviso, filtros, título, tarjetas, luego mapa a la izquierda y gráficos a la derecha. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131c);--card:light-dark(#f2f3f8,#1b2030);--ink:light-dark(#1d2233,#e8eaf2);--mute:light-dark(#5d6378,#a3a9bd);--blue:light-dark(#0b3aa4,#8fb0ff);--orange:light-dark(#f04e12,#ff7a45);--line:light-dark(#d9dce6,#2c3346);--h:light-dark(#2d5fd8,#7ea2ff);--m:light-dark(#f27a3f,#ff9a6a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px}
+h1,h2{line-height:1.1;text-wrap:balance;margin:0}
+.box{background:var(--card);border-radius:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-
 <body>
-  <h1>Proyecciones de población de Chile por región</h1>
-  <p>Datos: INE, Estimaciones y Proyecciones de Población base 2024. Elaborado por Fernanda Bello.</p>
+<div class="wrap">
 
-  <!-- Selector de año: una barra deslizante de 2002 a 2050 -->
-  <div class="selector">
-    <label for="selector-anio">Año:</label>
-    <input type="range" id="selector-anio" min="2002" max="2050" step="1" value="2026">
-    <span id="anio-texto">2026</span>
-    <span id="tipo-dato"></span>
+<style>
+.top h1{font-size:clamp(26px,3.4vw,36px);color:var(--ink);font-weight:800}
+.top p{color:var(--mute);margin:6px 0 18px}
+.aviso{border-left:4px solid var(--orange);border-radius:0 12px 12px 0;padding:14px 18px;margin-bottom:22px}
+#carga{color:var(--orange);font-weight:700;margin:-8px 0 18px}
+.aviso b{font-weight:700}.aviso .n{color:var(--orange);font-weight:800}
+</style>
+<header class="top">
+  <h1>Proyecciones de población de Chile, 2002–2050</h1>
+  <p>Estimaciones y Proyecciones de Población (EEPP) base 2024 del INE, por región, sexo y edad. Elaborado por Fernanda Bello.</p>
+</header>
+<div class="aviso box" id="aviso">
+  <b>Hasta 2024 son estimaciones; desde 2025, proyecciones.</b> Las proyecciones se basan en supuestos de fecundidad, mortalidad y migración que el INE revisa periódicamente. Los datos por comuna (base 2024) se publicarán en abril de 2027.
+  <span id="hallazgo"></span>
+</div>
+<p id="carga" role="status">Cargando datos…</p>
+
+<style>
+.filtros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:16px 18px}
+.filtros label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+select{width:100%;font:500 16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px}
+select:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.anio{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;margin-top:12px}
+.anio input{flex:1;min-width:180px;accent-color:var(--blue);height:44px}
+.anio output{font:800 28px Figtree,sans-serif;color:var(--blue);min-width:70px}
+.tipo{font-size:14px;color:var(--mute)}
+.play{font:700 15px Figtree,sans-serif;border:0;border-radius:10px;background:var(--blue);color:var(--bg);padding:0 16px;min-height:44px;cursor:pointer}
+@media(max-width:800px){.filtros{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="filtros box" aria-label="Filtros">
+  <div><label for="f-region">Región</label><select id="f-region"></select></div>
+  <div><label for="f-sexo">Sexo</label><select id="f-sexo"><option value="T">Ambos sexos</option><option value="H">Hombres</option><option value="M">Mujeres</option></select></div>
+  <div><label for="f-edad">Grupo etario</label><select id="f-edad"></select></div>
+  <div><label for="f-ind">Indicador del mapa</label><select id="f-ind">
+    <option value="pob">Población</option><option value="var">Variación respecto a 2024 (%)</option>
+    <option value="p60">Personas de 60 años y más (%)</option><option value="ie">Índice de envejecimiento</option></select></div>
+</section>
+<div class="anio box">
+  <label for="f-anio" class="tipo">Año</label>
+  <input type="range" id="f-anio" min="2002" max="2050" step="1" value="2026">
+  <output id="anio-txt" for="f-anio">2026</output>
+  <span class="tipo" id="tipo-txt">proyección</span>
+  <button class="play" id="play" type="button">Reproducir</button>
+</div>
+
+<style>
+.titulo{font-size:clamp(26px,3.6vw,40px);color:var(--blue);font-weight:800;margin:30px 0 18px}
+.tarjetas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.t{padding:20px 22px}
+.t h3{margin:0;font-size:14px;font-weight:600;color:var(--mute);letter-spacing:.02em}
+.t .v{font-weight:800;font-size:clamp(26px,2.6vw,34px);color:var(--blue);margin:8px 0 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.t .v.alerta{color:var(--orange)}
+.t p{margin:0;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.tarjetas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.tarjetas{grid-template-columns:minmax(0,1fr)}}
+</style>
+<h2 class="titulo" id="titulo">Todo Chile</h2>
+<section class="tarjetas" id="tarjetas" aria-live="polite"></section>
+
+<style>
+.graficos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;margin-top:22px}
+.panel{padding:18px 18px 14px}
+.panel h3{margin:0 0 4px;font-size:18px;font-weight:700}
+.panel .sub{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.panel-mapa{display:flex;flex-direction:column}
+#mapa{flex:1;min-height:560px;border-radius:12px;background:var(--bg)}
+.leaflet-container{font-family:Figtree,system-ui,sans-serif;background:var(--bg)}
+.ley{background:var(--bg);color:var(--ink);padding:8px 10px;border-radius:8px;font-size:13px;line-height:20px}
+.ley i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border-radius:3px}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#evol{min-height:220px;cursor:pointer}
+.clave{display:flex;gap:16px;font-size:14px;color:var(--mute);margin-bottom:6px}
+.clave i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg text{font-family:Figtree,system-ui,sans-serif}
+@media(max-width:900px){.graficos{grid-template-columns:minmax(0,1fr)}#mapa{min-height:520px}}
+</style>
+<section class="graficos">
+  <div class="panel box panel-mapa">
+    <h3 id="mapa-tit">Población por región</h3>
+    <p class="sub">Haz clic en una región para seleccionarla.</p>
+    <div id="mapa" role="img" aria-label="Mapa de las regiones de Chile"></div>
   </div>
-
-  <div class="contenedor">
-    <!-- Espacio donde se va a dibujar el mapa -->
-    <div id="mapa"></div>
-
-    <!-- Panel que se llena al hacer clic en una región -->
-    <div id="panel">
-      <h3>Haz clic en una región</h3>
-      <p>Para ver su población en el año seleccionado y cómo cambia respecto a 2024, año del último censo.</p>
+  <div style="display:grid;gap:16px">
+    <div class="panel box">
+      <h3>Pirámide de población</h3>
+      <p class="sub" id="pir-sub">Porcentaje del total por sexo y grupo de edad.</p>
+      <div class="clave"><span><i style="background:var(--h)"></i>Hombres</span><span><i style="background:var(--m)"></i>Mujeres</span></div>
+      <div class="fig" id="pir" style="min-height:420px"><svg></svg></div>
+    </div>
+    <div class="panel box">
+      <h3>Evolución 2002–2050</h3>
+      <p class="sub">Línea continua: estimación. Punteada: proyección. Haz clic para cambiar el año.</p>
+      <div class="fig" id="evol"><svg></svg></div>
     </div>
   </div>
+</section>
 
-  <!-- Leaflet: la librería (JavaScript) -->
-  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
-          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<style>
+.pie{margin-top:26px;font-size:14px;color:var(--mute)}
+.pie a{color:var(--blue)}
 
-  <!-- Nuestro código -->
-  <script>
-    // ---------------------------------------------------------------------
-    // 0. CONFIGURACIÓN
-    // ---------------------------------------------------------------------
-    let anio = 2026;              // año seleccionado: ahora es "let" porque va a cambiar
-    let regionSeleccionada = null; // código de la región en la que se hizo clic
-    const anioCenso = 2024;       // año de referencia para calcular la variación
+</style>
+<footer class="pie">
+  Fuente: Instituto Nacional de Estadísticas (2026), Estimaciones y Proyecciones de Población base 2024 nivel regional. Población al 30 de junio de cada año. Mapa: paquete chilemapas (SUBDERE).
+  Índice de envejecimiento: personas de 60 años o más por cada 100 menores de 15. Relación de dependencia: personas de 0 a 14 y de 65 años o más por cada 100 de 15 a 64 (definiciones del INE).
+  <a href="https://github.com/fernanda-bello/Proyecciones-de-poblacion-INE">Código en GitHub</a>
+</footer>
+</div>
 
-    // Cortes de población y colores (de claro a oscuro).
-    // Los cortes son fijos para que los colores se puedan comparar entre años.
-    const cortes  = [250000, 500000, 1000000, 1500000, 3000000];
-    const colores = ["#c6dbef", "#9ecae1", "#6baed6", "#4292c6", "#2171b5", "#08306b"];
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<script>
+{
+// ---------------------------------------------------------------------------
+// 0. CONFIGURACIÓN
+// ---------------------------------------------------------------------------
+const REGIONES = [["15","Arica y Parinacota"],["01","Tarapacá"],["02","Antofagasta"],["03","Atacama"],["04","Coquimbo"],["05","Valparaíso"],["13","Metropolitana"],["06","O'Higgins"],["07","Maule"],["16","Ñuble"],["08","Biobío"],["09","La Araucanía"],["14","Los Ríos"],["10","Los Lagos"],["11","Aysén"],["12","Magallanes"]];
+const NOMBRE = Object.fromEntries([["00","Todo Chile"], ...REGIONES]);
+const GRUPOS = ["0-4","5-9","10-14","15-19","20-24","25-29","30-34","35-39","40-44","45-49","50-54","55-59","60-64","65-69","70-74","75-79","80-84","85-89","90-94","95-99","100+"];
+// Grupos etarios del filtro: [nombre, primer grupo, último grupo] (índices de GRUPOS)
+const ETARIOS = [["Todas las edades",0,20],["0 a 14 años",0,2],["15 a 29 años",3,5],["30 a 44 años",6,8],["45 a 59 años",9,11],["60 años y más",12,20]];
+const ANIO_CENSO = 2024;
 
-    // Devuelve el color que corresponde a una población
-    function colorSegunPoblacion(poblacion) {
-      for (let i = 0; i < cortes.length; i++) {
-        if (poblacion < cortes[i]) return colores[i];
-      }
-      return colores[colores.length - 1];   // la más poblada (sobre 3 millones)
+// Estado de la página: lo que eligió la persona
+const st = { region: "00", sexo: "T", edad: 0, ind: "pob", anio: 2026 };
+
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString("es-CL");
+const pct = (n, d = 1) => n.toLocaleString("es-CL", { minimumFractionDigits: d, maximumFractionDigits: d });
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+// Llenar los selectores
+$("f-region").innerHTML = [["00","Todo Chile"], ...REGIONES].map(([c, n]) => `<option value="${c}">${n}</option>`).join("");
+$("f-edad").innerHTML = ETARIOS.map((e, i) => `<option value="${i}">${e[0]}</option>`).join("");
+
+// ---------------------------------------------------------------------------
+// 1. DATOS: D["13"][2026].H[i] = población de hombres del grupo i
+// ---------------------------------------------------------------------------
+let D = {};
+function leerCSV(texto) {
+  const datos = {};
+  texto.trim().split("\n").slice(1).forEach(linea => {
+    const [cod, anio, sexo, grupo, valor] = linea.replace(/"/g, "").split(",");
+    const a = Number(anio), g = GRUPOS.indexOf(grupo.trim());
+    datos[cod] ??= {};
+    datos[cod][a] ??= { H: Array(21).fill(0), M: Array(21).fill(0) };
+    datos[cod][a][sexo][g] = Number(valor);
+  });
+  return datos;
+}
+
+// Suma la población de un territorio y año, para un sexo ("T", "H" o "M") y un rango de grupos
+function suma(cod, anio, sexo, g0 = 0, g1 = 20) {
+  const f = D[cod][anio]; let s = 0;
+  for (let i = g0; i <= g1; i++) {
+    if (sexo !== "M") s += f.H[i];
+    if (sexo !== "H") s += f.M[i];
+  }
+  return s;
+}
+const sel = (cod, anio) => { const e = ETARIOS[st.edad]; return suma(cod, anio, st.sexo, e[1], e[2]); };
+
+// Indicadores (respetan el filtro de sexo; los de edad usan los grupos del INE)
+function indicadores(cod, anio) {
+  const s = st.sexo, tot = suma(cod, anio, s);
+  const m14 = suma(cod, anio, s, 0, 2), m65 = suma(cod, anio, s, 13, 20), m60 = suma(cod, anio, s, 12, 20);
+  const e = ETARIOS[st.edad], h = suma(cod, anio, "H", e[1], e[2]), m = suma(cod, anio, "M", e[1], e[2]);
+  const p = sel(cod, anio), p24 = sel(cod, ANIO_CENSO);
+  return {
+    pob: p, p24, var: (p - p24) / p24 * 100,
+    mujeres: m / (h + m) * 100, im: h / m * 100,
+    p14: m14 / tot * 100, n14: m14, p65: m65 / tot * 100, n65: m65, p60: m60 / tot * 100, n60: m60,
+    ie: m60 / m14 * 100, rd: (m14 + m65) / (tot - m14 - m65) * 100
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 2. TARJETAS Y TEXTOS
+// ---------------------------------------------------------------------------
+function textoSeleccion() {
+  const sx = { T: "Ambos sexos", H: "Hombres", M: "Mujeres" }[st.sexo];
+  return `${NOMBRE[st.region]} · ${sx} · ${ETARIOS[st.edad][0]}`;
+}
+function tarjetas() {
+  const c = st.region, a = st.anio, I = indicadores(c, a);
+  const parte = c === "00"
+    ? ["Parte que vive en la RM", sel("13", a) / I.pob * 100, "De la selección, en la Región Metropolitana"]
+    : ["Parte del total nacional", I.pob / sel("00", a) * 100, "De la misma selección en todo Chile"];
+  const T = [
+    ["Población", fmt(I.pob), `Al 30 de junio de ${a}`],
+    ["Variación respecto a 2024", (I.var > 0 ? "+" : "") + pct(I.var) + "%", `En 2024: ${fmt(I.p24)} personas`, I.var < 0],
+    ["Mujeres", pct(I.mujeres) + "%", `${pct(I.im)} hombres por cada 100 mujeres`],
+    [parte[0], pct(parte[1]) + "%", parte[2], c === "00"],
+    ["Menores de 15 años", pct(I.p14) + "%", `${fmt(I.n14)} personas`],
+    ["60 años y más", pct(I.p60) + "%", `${fmt(I.n60)} personas`],
+    ["Índice de envejecimiento", pct(I.ie), "Personas de 60 años o más por cada 100 menores de 15", I.ie >= 100],
+    ["Relación de dependencia", pct(I.rd), "Personas de 0 a 14 y de 65 o más por cada 100 de 15 a 64"]
+  ];
+  $("tarjetas").innerHTML = T.map(([t, v, p, al]) =>
+    `<article class="t box"><h3>${t}</h3><div class="v${al ? " alerta" : ""}">${v}</div><p>${p}</p></article>`).join("");
+  $("titulo").textContent = `${textoSeleccion()} · ${a}`;
+
+  // Hallazgo calculado de los datos: año con la mayor población de la selección
+  let max = 2002; for (let y = 2002; y <= 2050; y++) if (sel(c, y) > sel(c, max)) max = y;
+  $("hallazgo").innerHTML = ` En esta selección, el máximo se alcanza en <span class="n">${max}</span>, con <span class="n">${fmt(sel(c, max))}</span> personas.`;
+}
+
+// ---------------------------------------------------------------------------
+// 3. MAPA
+// ---------------------------------------------------------------------------
+const mapa = L.map("mapa", { zoomSnap: 0.25, attributionControl: true }).setView([-38, -71], 4);
+mapa.attributionControl.setPrefix(false).addAttribution("Mapa: chilemapas / SUBDERE · Datos: INE");
+let capa = null, cortes = [], colores = [];
+const AZUL = ["#dbe6fb","#adc6f3","#7ba2e8","#4a7bd8","#2153b9","#0b3aa4"];
+const DIVERG = ["#c2410c","#f97316","#fed7aa","#c7d7f6","#6a92e0","#0b3aa4"];
+const valorMapa = cod => indicadores(cod, st.anio)[st.ind];
+const fmtInd = v => st.ind === "pob" ? fmt(v) : (st.ind === "ie" ? pct(v) : (st.ind === "var" && v > 0 ? "+" : "") + pct(v) + "%");
+
+// Cortes por cuantiles usando todas las regiones y todos los años,
+// así los colores se pueden comparar al mover la barra de años
+function calcularCortes() {
+  if (st.ind === "var") { cortes = [-10, -5, 0, 5, 10]; colores = DIVERG; return; }
+  const vals = [];
+  for (const [c] of REGIONES) for (let y = 2002; y <= 2050; y++) vals.push(indicadores(c, y)[st.ind]);
+  vals.sort((a, b) => a - b);
+  cortes = [1, 2, 3, 4, 5].map(k => vals[Math.floor(vals.length * k / 6)]);
+  colores = AZUL;
+}
+const color = v => { for (let i = 0; i < cortes.length; i++) if (v < cortes[i]) return colores[i]; return colores[5]; };
+
+function estilo(f) {
+  const cod = f.properties.codigo_region, elegida = cod === st.region;
+  return { fillColor: color(valorMapa(cod)), fillOpacity: 0.95, color: elegida ? css("--orange") : "#ffffff", weight: elegida ? 3 : 0.8 };
+}
+
+const leyenda = L.control({ position: "bottomright" });
+leyenda.onAdd = () => L.DomUtil.create("div", "ley");
+leyenda.addTo(mapa);
+function dibujarLeyenda() {
+  const f = v => st.ind === "pob" ? (v >= 1e6 ? pct(v / 1e6) + " M" : Math.round(v / 1000) + " mil") : pct(v, st.ind === "ie" ? 0 : 1);
+  const et = colores.map((_, i) => i === 0 ? `Menos de ${f(cortes[0])}` : i === 5 ? `${f(cortes[4])} o más` : `${f(cortes[i - 1])} a ${f(cortes[i])}`);
+  document.querySelector(".ley").innerHTML = `<b>${$("f-ind").selectedOptions[0].text}</b><br>` +
+    et.map((t, i) => `<i style="background:${colores[i]}"></i>${t}`).join("<br>");
+  $("mapa-tit").textContent = `${$("f-ind").selectedOptions[0].text} por región, ${st.anio}`;
+}
+
+function actualizarMapa() {
+  if (!capa) return;
+  capa.setStyle(estilo);
+  capa.eachLayer(l => {
+    const cod = l.feature.properties.codigo_region;
+    l.setTooltipContent(`<b>${NOMBRE[cod]}</b><br>${fmtInd(valorMapa(cod))}`);
+    if (cod === st.region) l.bringToFront();
+  });
+  dibujarLeyenda();
+}
+
+// ---------------------------------------------------------------------------
+// 4. PIRÁMIDE DE POBLACIÓN (SVG dibujado a su tamaño real)
+// ---------------------------------------------------------------------------
+function piramide() {
+  const s = $("pir").querySelector("svg"), W = s.clientWidth, H = s.clientHeight;
+  if (!W || !D["00"]) return;   // sin tamaño o sin datos todavía: no dibujar
+  const f = D[st.region][st.anio], tot = suma(st.region, st.anio, "T");
+  const e = ETARIOS[st.edad], dentro = i => i >= e[1] && i <= e[2];
+  const pH = f.H.map(v => v / tot * 100), pM = f.M.map(v => v / tot * 100);
+  const mx = Math.max(...pH, ...pM, 5), cx = W / 2, lab = W < 420 ? 34 : 44, ancho = cx - lab / 2 - 6;
+  const fila = (H - 22) / 21, alto = Math.max(fila - 3, 3);
+  let out = "";
+  for (let i = 0; i < 21; i++) {
+    const y = (20 - i) * fila, wh = pH[i] / mx * ancho, wm = pM[i] / mx * ancho;
+    const opH = dentro(i) && st.sexo !== "M" ? 1 : 0.22, opM = dentro(i) && st.sexo !== "H" ? 1 : 0.22;
+    out += `<g><title>${GRUPOS[i]} años: hombres ${pct(pH[i], 2)}%, mujeres ${pct(pM[i], 2)}%</title>
+      <rect x="${cx - lab / 2 - wh}" y="${y}" width="${wh}" height="${alto}" rx="2" fill="${css("--h")}" opacity="${opH}"/>
+      <rect x="${cx + lab / 2}" y="${y}" width="${wm}" height="${alto}" rx="2" fill="${css("--m")}" opacity="${opM}"/>
+      <text x="${cx}" y="${y + alto / 2 + 4}" text-anchor="middle" font-size="${W < 420 ? 10 : 12}" fill="${css("--mute")}">${GRUPOS[i]}</text></g>`;
+  }
+  // Marcas del eje: en los extremos el texto se alinea hacia adentro para que no se corte
+  out += [0, mx / 2, mx].map((t, k) => `<text x="${cx - lab / 2 - t / mx * ancho}" y="${H - 4}" text-anchor="${k === 2 ? "start" : "middle"}" font-size="11" fill="${css("--mute")}">${pct(t)}%</text>
+    <text x="${cx + lab / 2 + t / mx * ancho}" y="${H - 4}" text-anchor="${k === 2 ? "end" : "middle"}" font-size="11" fill="${css("--mute")}">${t ? pct(t) + "%" : ""}</text>`).join("");
+  s.innerHTML = out;
+  $("pir-sub").textContent = `${NOMBRE[st.region]}, ${st.anio}. Porcentaje del total por sexo y grupo de edad; en color intenso, la selección.`;
+}
+
+// ---------------------------------------------------------------------------
+// 5. EVOLUCIÓN 2002–2050 (clic para cambiar el año)
+// ---------------------------------------------------------------------------
+let escalaX = null;
+function evolucion() {
+  const s = $("evol").querySelector("svg"), W = s.clientWidth, H = s.clientHeight;
+  if (!W || !D["00"]) return;
+  const m = { l: W < 420 ? 44 : 64, r: 12, t: 12, b: 26 };
+  const ys = []; for (let y = 2002; y <= 2050; y++) ys.push([y, sel(st.region, y)]);
+  const lo = Math.min(...ys.map(d => d[1])) * 0.97, hi = Math.max(...ys.map(d => d[1])) * 1.02;
+  const X = y => m.l + (y - 2002) / 48 * (W - m.l - m.r), Y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+  escalaX = { m, W };
+  const linea = d => d.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("");
+  const ay = v => v >= 1e6 ? pct(v / 1e6) + " M" : Math.round(v / 1000) + " mil";
+  let out = [lo, (lo + hi) / 2, hi].map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css("--line")}"/>
+    <text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="${css("--mute")}">${ay(v)}</text>`).join("");
+  out += [2002, 2014, 2024, 2036, 2050].map(y => `<text x="${X(y)}" y="${H - 6}" text-anchor="${y === 2002 ? "start" : y === 2050 ? "end" : "middle"}" font-size="11" fill="${css("--mute")}">${y}</text>`).join("");
+  out += `<path d="${linea(ys.filter(d => d[0] <= 2024))}" fill="none" stroke="${css("--blue")}" stroke-width="2.5"/>
+    <path d="${linea(ys.filter(d => d[0] >= 2024))}" fill="none" stroke="${css("--blue")}" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <line x1="${X(st.anio)}" x2="${X(st.anio)}" y1="${m.t}" y2="${H - m.b}" stroke="${css("--orange")}" stroke-width="1.5"/>
+    <circle cx="${X(st.anio)}" cy="${Y(sel(st.region, st.anio))}" r="5" fill="${css("--orange")}"/>`;
+  s.innerHTML = out;
+}
+$("evol").addEventListener("click", ev => {
+  if (!escalaX) return;
+  const r = $("evol").getBoundingClientRect(), { m, W } = escalaX;
+  const y = Math.round(2002 + (ev.clientX - r.left - m.l) / (W - m.l - m.r) * 48);
+  cambiarAnio(Math.min(2050, Math.max(2002, y)));
+});
+
+// ---------------------------------------------------------------------------
+// 6. ACTUALIZAR TODO CUANDO CAMBIA ALGO
+// ---------------------------------------------------------------------------
+function todo(recalcular) {
+  $("anio-txt").textContent = st.anio;
+  if (!D["00"]) return;   // los datos aún no llegan (o no se pudieron cargar): no calcular nada
+  if (recalcular) calcularCortes();
+  $("tipo-txt").textContent = st.anio <= ANIO_CENSO ? "estimación" : "proyección";
+  tarjetas(); actualizarMapa(); piramide(); evolucion();
+}
+function cambiarAnio(a) { st.anio = a; $("f-anio").value = a; todo(false); }
+
+$("f-region").addEventListener("change", e => { st.region = e.target.value; todo(false); });
+$("f-sexo").addEventListener("change", e => { st.sexo = e.target.value; todo(true); });
+$("f-edad").addEventListener("change", e => { st.edad = Number(e.target.value); todo(true); });
+$("f-ind").addEventListener("change", e => { st.ind = e.target.value; todo(true); });
+$("f-anio").addEventListener("input", e => cambiarAnio(Number(e.target.value)));
+
+let reloj = null;
+$("play").addEventListener("click", () => {
+  if (reloj) { clearInterval(reloj); reloj = null; $("play").textContent = "Reproducir"; return; }
+  if (st.anio >= 2050) cambiarAnio(2002);
+  $("play").textContent = "Pausar";
+  reloj = setInterval(() => {
+    if (st.anio >= 2050) { clearInterval(reloj); reloj = null; $("play").textContent = "Reproducir"; return; }
+    cambiarAnio(st.anio + 1);
+  }, 350);
+});
+
+const ro = new ResizeObserver(() => { piramide(); evolucion(); });
+ro.observe($("pir")); ro.observe($("evol"));
+
+// ---------------------------------------------------------------------------
+// 7. CARGAR LOS ARCHIVOS
+// ---------------------------------------------------------------------------
+Promise.all([
+  fetch("datos/regiones.geojson").then(r => r.json()),
+  fetch("datos/poblacion_sexo_edad.csv").then(r => r.text())
+]).then(([geo, csv]) => {
+  D = leerCSV(csv);
+  calcularCortes();
+  capa = L.geoJSON(geo, {
+    style: estilo,
+    onEachFeature: (f, l) => {
+      const cod = f.properties.codigo_region;
+      l.bindTooltip("", { sticky: true });
+      l.on("click", () => { st.region = st.region === cod ? "00" : cod; $("f-region").value = st.region; todo(false); });
+      l.on("mouseover", () => l.setStyle({ weight: 2.5, color: css("--ink") }));
+      l.on("mouseout", () => capa.resetStyle(l));
     }
-
-    // Formato chileno de números: 8053825 -> "8.053.825"
-    const formato = numero => numero.toLocaleString("es-CL");
-
-    // ---------------------------------------------------------------------
-    // 1. CREAR EL MAPA
-    // ---------------------------------------------------------------------
-    const mapa = L.map("mapa").setView([-37, -71], 4);
-    mapa.attributionControl.addAttribution("Mapa: chilemapas / SUBDERE | Datos: INE");
-
-    // ---------------------------------------------------------------------
-    // 2. LEER LOS DATOS (CSV) Y DEJARLOS EN UNA TABLA DE BÚSQUEDA
-    // ---------------------------------------------------------------------
-    // Convierte el texto del CSV en un "diccionario":
-    //   poblacion["13"][2026] -> 8053825
-    //   nombres["13"]         -> "Región Metropolitana de Santiago"
-    function leerCSV(texto) {
-      const poblacion = {};
-      const nombres = {};
-      const lineas = texto.trim().split("\n").slice(1);   // slice(1): saltar el encabezado
-
-      lineas.forEach(linea => {
-        const [codigo, territorio, anioFila, valor] = linea.replace(/"/g, "").split(",");
-        if (!poblacion[codigo]) poblacion[codigo] = {};
-        poblacion[codigo][Number(anioFila)] = Number(valor);
-        nombres[codigo] = territorio;
-      });
-
-      return { poblacion, nombres };
-    }
-
-    // ---------------------------------------------------------------------
-    // 3. CARGAR LOS DOS ARCHIVOS Y DIBUJAR
-    // ---------------------------------------------------------------------
-    // Promise.all espera a que lleguen AMBOS archivos antes de seguir
-    Promise.all([
-      fetch("datos/regiones.geojson").then(r => r.json()),
-      fetch("datos/poblacion_regional.csv").then(r => r.text())
-    ]).then(([regiones, textoCSV]) => {
-
-      const { poblacion, nombres } = leerCSV(textoCSV);
-
-      // 3.1 Estilo de cada región según su población en el año elegido
-      function estiloRegion(region) {
-        const codigo = region.properties.codigo_region;
-        const seleccionada = codigo === regionSeleccionada;
-        return {
-          color: seleccionada ? "#f59e0b" : "#ffffff",   // borde naranjo si está seleccionada
-          weight: seleccionada ? 3 : 1,
-          fillOpacity: 0.9,
-          fillColor: colorSegunPoblacion(poblacion[codigo][anio])
-        };
-      }
-
-      // 3.2 Llenar el panel con los datos de una región
-      function actualizarPanel() {
-        if (regionSeleccionada === null) return;   // si no hay región elegida, no hacer nada
-
-        const codigo   = regionSeleccionada;
-        const valor    = poblacion[codigo][anio];
-        const valorRef = poblacion[codigo][anioCenso];
-        const variacion = (valor - valorRef) / valorRef * 100;
-
-        let textoVariacion = "Es el año de referencia.";
-        if (anio !== anioCenso) {
-          const clase = variacion >= 0 ? "sube" : "baja";
-          const signo = variacion >= 0 ? "+" : "";
-          textoVariacion = '<span class="' + clase + '">' + signo +
-            variacion.toFixed(1).replace(".", ",") + "%</span> respecto a " + anioCenso;
-        }
-
-        document.getElementById("panel").innerHTML =
-          "<h3>" + nombres[codigo] + "</h3>" +
-          "<p>Población en " + anio + ":</p>" +
-          '<p class="cifra">' + formato(valor) + "</p>" +
-          "<p>" + textoVariacion + "</p>";
-      }
-
-      // 3.3 Texto de la etiqueta que aparece al pasar el cursor
-      function textoEtiqueta(codigo) {
-        return "<b>" + nombres[codigo] + "</b><br>" + formato(poblacion[codigo][anio]) + " personas";
-      }
-
-      // 3.4 Dibujar las regiones
-      const capaRegiones = L.geoJSON(regiones, {
-        style: estiloRegion,
-        onEachFeature: (region, capa) => {
-          const codigo = region.properties.codigo_region;
-
-          capa.bindTooltip(textoEtiqueta(codigo), { sticky: true });
-
-          capa.on("mouseover", () => {
-            capa.setStyle({ color: "#1e293b", weight: 2.5 });
-            capa.bringToFront();
-          });
-          capa.on("mouseout", () => capaRegiones.resetStyle(capa));
-
-          // Al hacer clic: guardar la región elegida, redibujar y llenar el panel
-          capa.on("click", () => {
-            regionSeleccionada = codigo;
-            capaRegiones.setStyle(estiloRegion);
-            actualizarPanel();
-          });
-        }
-      }).addTo(mapa);
-
-      // 3.5 Cuando la persona mueve el selector de año
-      const selector = document.getElementById("selector-anio");
-
-      function cambiarAnio() {
-        anio = Number(selector.value);
-        document.getElementById("anio-texto").textContent = anio;
-        document.getElementById("tipo-dato").textContent =
-          anio <= anioCenso ? "(estimación)" : "(proyección)";
-        capaRegiones.setStyle(estiloRegion);   // recolorear todas las regiones
-
-        // actualizar la etiqueta de cada región con la cifra del nuevo año
-        capaRegiones.eachLayer(capa => {
-          capa.setTooltipContent(textoEtiqueta(capa.feature.properties.codigo_region));
-        });
-
-        actualizarPanel();                     // actualizar el panel si hay región elegida
-      }
-
-      selector.addEventListener("input", cambiarAnio);
-      cambiarAnio();   // ejecutar una vez al inicio para dejar todo sincronizado
-    });
-
-    // ---------------------------------------------------------------------
-    // 4. LEYENDA
-    // ---------------------------------------------------------------------
-    const leyenda = L.control({ position: "bottomright" });
-
-    leyenda.onAdd = function () {
-      const div = L.DomUtil.create("div", "leyenda");
-      const etiquetas = [
-        "Menos de 250 mil",
-        "250 mil a 500 mil",
-        "500 mil a 1 millón",
-        "1 a 1,5 millones",
-        "1,5 a 3 millones",
-        "3 millones o más"
-      ];
-      div.innerHTML = "<b>Habitantes</b><br>" +
-        etiquetas.map((texto, i) => '<i style="background:' + colores[i] + '"></i>' + texto).join("<br>");
-      return div;
-    };
-
-    leyenda.addTo(mapa);
-  </script>
+  }).addTo(mapa);
+  mapa.invalidateSize();
+  mapa.fitBounds([[-56, -76], [-17.5, -66]]);
+  $("carga").remove();
+  todo(false);
+}).catch(() => { $("carga").textContent = "No se pudieron cargar los datos. Esta página necesita los archivos datos/regiones.geojson y datos/poblacion_sexo_edad.csv junto a ella: ábrela desde GitHub Pages o desde la vista publicada, no como archivo suelto."; $("aviso").after($("carga")); });
+}
+</script>
 </body>
 </html>
