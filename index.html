@@ -94,6 +94,8 @@ select:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid 
 .panel h3{margin:0 0 4px;font-size:18px;font-weight:700}
 .panel .sub{margin:0 0 10px;font-size:14px;color:var(--mute)}
 .panel-mapa{display:flex;flex-direction:column}
+.volver{align-self:flex-start;font:700 15px Montserrat,system-ui,sans-serif;color:var(--blue);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 14px;min-height:44px;margin-bottom:10px;cursor:pointer}
+.volver[hidden]{display:none}
 #mapa{height:680px;flex:none;border-radius:12px;background:var(--bg)}
 .leaflet-container{font-family:Montserrat,system-ui,sans-serif;background:var(--bg)}
 .ley{color:var(--ink);font-size:13px;line-height:20px;margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 14px}
@@ -109,7 +111,8 @@ svg text{font-family:Montserrat,system-ui,sans-serif}
 <section class="graficos">
   <div class="panel box panel-mapa">
     <h3 id="mapa-tit">Población por región</h3>
-    <p class="sub">Haz clic en una región para seleccionarla. Vuelve a hacer clic para ver todo Chile.</p>
+    <p class="sub">Haz clic en una región para acercarte a ella y ver sus datos.</p>
+    <button class="volver" id="volver" type="button" hidden>← Ver todo Chile</button>
     <div id="mapa" role="img" aria-label="Mapa de las regiones de Chile"></div>
     <div class="ley" id="leyenda"></div>
   </div>
@@ -296,8 +299,26 @@ const mapa = L.map("mapa", {
   boxZoom: false, keyboard: false, dragging: false, zoomSnap: 0, attributionControl: true
 }).setView([-38, -71], 4);
 const CHILE = [[-56, -76], [-17.5, -66]];   // límites del Chile continental
-function encuadrar() { mapa.invalidateSize(); mapa.fitBounds(CHILE, { padding: [8, 8] }); }
-new ResizeObserver(encuadrar).observe($("mapa"));   // si cambia el ancho de la pantalla, se vuelve a encuadrar
+const LIMITES = {};   // límites de cada región (se calculan al cargar el mapa)
+const SIN_ANIMACION = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Límites de una región usando solo su parte continental (longitud mayor a -76°).
+// Así Valparaíso no incluye Isla de Pascua ni Juan Fernández, que harían alejar el zoom.
+function limitesContinentales(geometria) {
+  const puntos = [];
+  const recorrer = c => typeof c[0] === "number" ? (c[0] > -76 && puntos.push([c[1], c[0]])) : c.forEach(recorrer);
+  recorrer(geometria.coordinates);
+  return L.latLngBounds(puntos);
+}
+
+// Encuadra el mapa: todo Chile, o la región elegida (zoom automático, no lo controla la persona)
+function encuadrar(animar = false) {
+  mapa.invalidateSize();
+  const zona = st.region === "00" ? CHILE : LIMITES[st.region];
+  mapa.fitBounds(zona, { padding: [16, 16], maxZoom: 9, animate: animar && !SIN_ANIMACION });
+  $("volver").hidden = st.region === "00";
+}
+new ResizeObserver(() => encuadrar()).observe($("mapa"));   // si cambia el ancho de la pantalla, se vuelve a encuadrar
 mapa.attributionControl.setPrefix(false).addAttribution("Mapa: chilemapas / SUBDERE · Datos: INE");
 let capa = null, cortes = [], colores = [];
 const AZUL = ["#dbe6fb","#adc6f3","#7ba2e8","#4a7bd8","#2153b9","#0b3aa4"];
@@ -319,6 +340,8 @@ const color = v => { for (let i = 0; i < cortes.length; i++) if (v < cortes[i]) 
 
 function estilo(f) {
   const cod = f.properties.codigo_region, elegida = cod === st.region;
+  // Si hay una región elegida, las demás quedan en gris claro para que destaque
+  if (st.region !== "00" && !elegida) return { fillColor: css("--line"), fillOpacity: 0.7, color: "#ffffff", weight: 0.8 };
   return { fillColor: color(valorMapa(cod)), fillOpacity: 0.95, color: elegida ? css("--orange") : "#ffffff", weight: elegida ? 3 : 0.8 };
 }
 
@@ -410,8 +433,14 @@ function todo(recalcular) {
   tarjetas(); actualizarMapa(); piramide(); evolucion();
 }
 function cambiarAnio(a) { st.anio = a; $("f-anio").value = a; todo(false); }
+function cambiarRegion(cod) {
+  st.region = cod; $("f-region").value = cod;
+  todo(false);
+  encuadrar(true);   // acercar (o alejar) el mapa con una animación suave
+}
 
-$("f-region").addEventListener("change", e => { st.region = e.target.value; todo(false); });
+$("f-region").addEventListener("change", e => cambiarRegion(e.target.value));
+$("volver").addEventListener("click", () => cambiarRegion("00"));
 $("f-sexo").addEventListener("change", e => { st.sexo = e.target.value; todo(true); });
 $("f-edad").addEventListener("change", e => { st.edad = Number(e.target.value); todo(true); });
 $("f-ind").addEventListener("change", e => { st.ind = e.target.value; todo(true); });
@@ -445,7 +474,8 @@ Promise.all([
     onEachFeature: (f, l) => {
       const cod = f.properties.codigo_region;
       l.bindTooltip("", { sticky: true });
-      l.on("click", () => { st.region = st.region === cod ? "00" : cod; $("f-region").value = st.region; todo(false); });
+      LIMITES[cod] = limitesContinentales(f.geometry);
+      l.on("click", () => cambiarRegion(st.region === cod ? "00" : cod));
       l.on("mouseover", () => l.setStyle({ weight: 2.5, color: css("--ink") }));
       l.on("mouseout", () => capa.resetStyle(l));
     }
